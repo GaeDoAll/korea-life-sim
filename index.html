@@ -88,41 +88,41 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
-      --background: #F6F5F0;
-      --content: #F6F5F0;
-      --card: #FFFFFF;
-      --card-border: #E5E3DC;
-      --border: #E2E0D8;
-      --foreground: #14171F;
-      --muted-foreground: #616876;
-      --placeholder: #949BA8;
-      --primary: #1D4ED8;
+      --background: #DCD8CE;
+      --content: #DCD8CE;
+      --card: #EAE6DC;
+      --card-border: rgba(26, 26, 32, 0.14);
+      --border: rgba(26, 26, 32, 0.14);
+      --foreground: #1A1A20;
+      --muted-foreground: #52525E;
+      --placeholder: #767684;
+      --primary: #FF5E1A;
       --primary-foreground: #FFFFFF;
-      --secondary: #ECEAE2;
-      --secondary-foreground: #2A2F3A;
+      --secondary: #D4CFC4;
+      --secondary-foreground: #1A1A20;
       --accent: #0F766E;
-      --link: #1D4ED8;
+      --link: #D9480F;
       --success: #059669;
-      --warning: #D97706;
+      --warning: #B86E00;
       --error: #DC2626;
     }
     html.dark {
-      --background: #0E1015;
-      --content: #0E1015;
-      --card: #161A22;
-      --card-border: #252B37;
-      --border: #262C38;
-      --foreground: #F3F5F8;
-      --muted-foreground: #96A0B2;
-      --placeholder: #626B7C;
-      --primary: #3B82F6;
+      --background: #16161A;
+      --content: #16161A;
+      --card: #222228;
+      --card-border: #2E2E36;
+      --border: #2E2E36;
+      --foreground: #F5F5F7;
+      --muted-foreground: #9494A0;
+      --placeholder: #72727E;
+      --primary: #FF5E1A;
       --primary-foreground: #FFFFFF;
-      --secondary: #222733;
-      --secondary-foreground: #DCE2EC;
+      --secondary: #2A2A32;
+      --secondary-foreground: #F5F5F7;
       --accent: #14B8A6;
-      --link: #60A5FA;
+      --link: #FFC700;
       --success: #10B981;
-      --warning: #F59E0B;
+      --warning: #FFC700;
       --error: #EF4444;
     }
     body {
@@ -202,32 +202,36 @@
         <div>
           <div class="flex items-center gap-1.5">
             <h1 class="text-sm font-black tracking-tight text-[var(--foreground)]">대한민국 N수저 생존기</h1>
-            <span class="px-1.5 py-0.5 rounded-md text-xs font-extrabold bg-[var(--secondary)] text-[var(--secondary-foreground)]">V2</span>
+            <span class="px-1.5 py-0.5 rounded-md text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)]">V3</span>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)]">1분 초고속 K-인생 로그라이트</p>
+          <p class="text-xs text-[var(--muted-foreground)]">거시경제 · 포트폴리오 · 실시간 랭킹</p>
         </div>
       </button>
 
       <div class="flex items-center gap-1.5">
         <a href="https://ksnackgames.com/" title="K-스낵게임즈 포털로 이동"
-          class="px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--warning)] text-xs font-extrabold flex items-center gap-1 cursor-pointer tactile-btn">
+          class="px-2 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--warning)] text-xs font-extrabold flex items-center gap-1 cursor-pointer tactile-btn">
           <span>🍿</span>
           <span class="hidden sm:inline">포털</span>
         </a>
-        <button id="btnOpenShop" type="button" title="보유 다이아"
-          class="hidden px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-extrabold flex items-center gap-1 cursor-pointer tactile-btn tabular-nums">
+        <button id="btnOpenRanking" type="button" title="실시간 글로벌 랭킹보드"
+          class="px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-black flex items-center gap-1 cursor-pointer tactile-btn">
+          <span>🏆</span>
+          <span class="hidden sm:inline">랭킹</span>
+        </button>
+        <button id="btnHdrDiamonds" type="button" onclick="openModal('modalGacha')" title="보유 다이아 · 유물 뽑기"
+          class="px-2 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--warning)] text-xs font-extrabold flex items-center gap-1 cursor-pointer tactile-btn tabular-nums">
           <span>💎</span>
           <span id="hdrDiamonds">1,000</span>
-          <span class="text-[var(--primary)] font-black">+</span>
         </button>
 
         <button id="btnOpenGacha" type="button" title="전생 유물 가챠"
-          class="px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--warning)] text-xs font-bold cursor-pointer tactile-btn">
-          🎰 유물
+          class="px-2 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--warning)] text-xs font-bold cursor-pointer tactile-btn">
+          🎰
         </button>
 
         <button id="btnOpenDex" type="button" title="도감 & 기록"
-          class="px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer tactile-btn">
+          class="px-2 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer tactile-btn">
           📖
         </button>
 
@@ -267,18 +271,22 @@
     <section id="screenStart" class="flex flex-col gap-3.5 anim-pop">
 
       <!-- Mode Pills -->
-      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+      <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
         <button id="modeStandard" type="button" onclick="selectMode('standard')"
-          class="py-2 px-2 rounded-xl text-xs font-extrabold cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]">
+          class="py-2 px-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]">
           🎲 기본 환생
         </button>
         <button id="modeDaily" type="button" onclick="selectMode('daily')"
-          class="py-2 px-2 rounded-xl text-xs font-extrabold cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-          🗓️ 오늘의 시드
+          class="py-2 px-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          🗓️ 오늘 시드
         </button>
         <button id="modeImf" type="button" onclick="selectMode('imf')"
-          class="py-2 px-2 rounded-xl text-xs font-extrabold cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          class="py-2 px-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
           🔥 1997 IMF
+        </button>
+        <button id="modeChaos" type="button" onclick="selectMode('chaos')"
+          class="py-2 px-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          ⚡ 2026 AI
         </button>
       </div>
 
@@ -379,6 +387,26 @@
         </div>
       </div>
 
+      <!-- Live Ranking Preview Strip (Motivates competition immediately!) -->
+      <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-black text-[var(--foreground)]">🏆 실시간 대한민국 자산 TOP 3</span>
+          <button type="button" onclick="openModal('modalRanking')" class="text-xs font-extrabold text-[var(--link)] hover:underline cursor-pointer">
+            전체 랭킹 보기 →
+          </button>
+        </div>
+        <div id="startTop3List" class="space-y-1.5 text-xs"></div>
+      </div>
+
+      <!-- Active Bounties / Missions (Extra Diamonds & Replay Goals) -->
+      <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-black text-[var(--foreground)]">🎯 오늘의 갓생 미션</span>
+          <span id="missionDoneCount" class="text-xs font-bold text-[var(--muted-foreground)]">0/3 완료</span>
+        </div>
+        <div id="startMissionList" class="grid grid-cols-1 gap-1.5 text-xs"></div>
+      </div>
+
       <!-- Demo Friend Challenge Trigger (So user can test viral link flow immediately) -->
       <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs">
         <span class="text-[var(--muted-foreground)]">🔥 친구 도전장 바이럴 체험해보기</span>
@@ -434,7 +462,7 @@
         </div>
 
         <!-- 3 Simplified Core Stats (Health, Mental, Power) -->
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-3 gap-2 mb-2.5">
           <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] px-2.5 py-2">
             <div class="flex items-center justify-between text-xs font-bold mb-1">
               <span>❤️ 건강</span>
@@ -462,6 +490,41 @@
               <div id="gPowerBar" class="h-full bg-[var(--primary)] rounded-full transition-all duration-300" style="width:55%"></div>
             </div>
           </div>
+        </div>
+
+        <!-- Portfolio Breakdown + Next Rank Motivation -->
+        <div id="gPortfolioStrip" class="grid grid-cols-4 gap-1.5 text-center text-xs mb-2">
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-1.5 py-1">
+            <div class="text-[10px] text-[var(--muted-foreground)]">💵 현금</div>
+            <div id="gCashVal" class="font-extrabold tabular-nums truncate">0원</div>
+          </div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-1.5 py-1">
+            <div class="text-[10px] text-[var(--muted-foreground)]">🏠 부동산</div>
+            <div id="gReVal" class="font-extrabold tabular-nums truncate">0원</div>
+          </div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-1.5 py-1">
+            <div class="text-[10px] text-[var(--muted-foreground)]">📈 투자</div>
+            <div id="gStockVal" class="font-extrabold tabular-nums truncate">0원</div>
+          </div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-1.5 py-1">
+            <div class="text-[10px] text-[var(--muted-foreground)]">💳 대출</div>
+            <div id="gDebtVal" class="font-extrabold text-[var(--error)] tabular-nums truncate">0원</div>
+          </div>
+        </div>
+        <div id="gRankTargetBar" class="rounded-xl bg-[var(--background)] border border-[var(--border)] px-2.5 py-1.5 flex items-center justify-between text-xs">
+          <span class="text-[var(--muted-foreground)] font-semibold">🏆 실시간 랭킹 추격</span>
+          <span id="gRankTargetText" class="font-black text-[var(--primary)] tabular-nums">계산 중...</span>
+        </div>
+      </div>
+
+      <!-- Macro Economic Cycle Breaking News Strip -->
+      <div id="macroNewsBanner" class="rounded-2xl bg-[var(--card)] border border-[var(--warning)]/50 px-3.5 py-2.5 flex items-center justify-between gap-2 anim-pop">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-black bg-[var(--warning)] text-black shrink-0">속보</span>
+            <span id="macroTitle" class="text-xs font-black text-[var(--foreground)] truncate">거시경제 안정기</span>
+          </div>
+          <div id="macroDesc" class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate">평온한 경제 흐름입니다.</div>
         </div>
       </div>
 
@@ -491,7 +554,7 @@
         <div id="cardChoices" class="flex flex-col gap-2.5"></div>
       </div>
 
-      <!-- Quick Dopamine Strip (1-Tap Mini Gambles — No Extra Tab Needed!) -->
+      <!-- Quick Dopamine Strip (1-Tap Mini Gambles — Age-Scaled!) -->
       <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-extrabold text-[var(--foreground)]">⚡ 인생 역전 퀵 찬스</span>
@@ -500,15 +563,15 @@
         <div class="grid grid-cols-3 gap-2">
           <button id="btnQuickLotto" type="button"
             class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--warning)] disabled:opacity-40 cursor-pointer tactile-btn text-center">
-            <div class="text-base">🎱</div>
-            <div class="text-xs font-black mt-0.5">로또 6/45</div>
-            <div class="text-xs text-[var(--muted-foreground)]">50만 → 20억</div>
+            <div id="quickLottoIcon" class="text-base">🎱</div>
+            <div id="quickLottoTitle" class="text-xs font-black mt-0.5">로또 6/45</div>
+            <div id="quickLottoSub" class="text-xs text-[var(--muted-foreground)]">50만 → 20억</div>
           </button>
           <button id="btnQuickCoin" type="button"
             class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--error)] disabled:opacity-40 cursor-pointer tactile-btn text-center">
-            <div class="text-base">📈</div>
-            <div class="text-xs font-black mt-0.5">코인 선물</div>
-            <div class="text-xs text-[var(--muted-foreground)]">0x ~ 10x</div>
+            <div id="quickCoinIcon" class="text-base">📈</div>
+            <div id="quickCoinTitle" class="text-xs font-black mt-0.5">코인 선물</div>
+            <div id="quickCoinSub" class="text-xs text-[var(--muted-foreground)]">0x ~ 10x</div>
           </button>
           <button id="btnQuickLuck" type="button"
             class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--success)] disabled:opacity-40 cursor-pointer tactile-btn text-center">
@@ -518,6 +581,15 @@
           </button>
         </div>
       </div>
+
+      <!-- Collapsible Life Chronicle -->
+      <details class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3 text-xs">
+        <summary class="font-extrabold text-[var(--foreground)] cursor-pointer select-none flex items-center justify-between">
+          <span>📜 내 인생 연대기</span>
+          <span id="chronicleCount" class="text-[var(--muted-foreground)] font-bold">1개 기록</span>
+        </summary>
+        <div id="chronicleList" class="mt-2.5 space-y-1.5 max-h-40 overflow-y-auto scroll-thin text-[var(--muted-foreground)]"></div>
+      </details>
     </section>
 
     <!-- ===================================================== -->
@@ -550,6 +622,19 @@
         </div>
       </div>
 
+      <!-- Live Ranking Result & Motivation Card -->
+      <div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--primary)]/40 p-4 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-black text-[var(--primary)]">🏆 실시간 글로벌 랭킹 반영됨</div>
+          <div id="endRankHeadline" class="text-base font-black text-[var(--foreground)] mt-0.5">전체 랭킹 계산 중...</div>
+          <div id="endRankSub" class="text-xs text-[var(--muted-foreground)] mt-0.5">1위 기록에 도전해 보세요!</div>
+        </div>
+        <button type="button" onclick="openModal('modalRanking')"
+          class="px-3.5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-black text-xs cursor-pointer tactile-btn shrink-0">
+          🏆 순위표
+        </button>
+      </div>
+
       <!-- Diamond Settlement + 2x Rewarded Ad Hook -->
       <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex items-center justify-between gap-3">
         <div>
@@ -557,6 +642,7 @@
           <div class="text-xl font-black text-[var(--foreground)] tabular-nums mt-0.5">
             +<span id="endDiamondVal">180</span> 💎
           </div>
+          <div id="endMissionBonusText" class="hidden text-xs font-extrabold text-[var(--success)] mt-0.5"></div>
           <div id="endChallengeResult" class="hidden text-xs font-extrabold mt-1"></div>
         </div>
         <button id="btnDoubleDiamondAd" type="button"
@@ -564,6 +650,15 @@
           ✨ 환생 보너스 2배 받기
         </button>
       </div>
+
+      <!-- Ending Life Chronicle Summary -->
+      <details class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 text-xs">
+        <summary class="font-extrabold text-[var(--foreground)] cursor-pointer select-none flex items-center justify-between">
+          <span>📜 이번 생 전체 연대기 다시보기</span>
+          <span class="text-[var(--muted-foreground)] font-bold">펼치기 ▾</span>
+        </summary>
+        <div id="endChronicleList" class="mt-2.5 space-y-1.5 max-h-48 overflow-y-auto scroll-thin text-[var(--muted-foreground)]"></div>
+      </details>
 
       <!-- Native Contextual Affiliate Slot (Hidden until AdSense/Affiliate approval) -->
       <div id="affiliateSlot" class="hidden rounded-2xl bg-[var(--card)] border border-dashed border-[var(--border)] p-3.5 flex items-center justify-between gap-3">
@@ -654,7 +749,7 @@
       <div id="gachaStage" class="min-h-[140px] rounded-2xl bg-[var(--background)] border border-[var(--border)] p-3 flex items-center justify-center">
         <div class="text-center text-xs text-[var(--muted-foreground)] space-y-1">
           <div class="text-2xl">🔮</div>
-          <div class="font-bold text-[var(--foreground)]">유물 18종 출현 (UR 2% · SSR 8% · SR 25%)</div>
+          <div class="font-bold text-[var(--foreground)]">유물 24종 출현 (UR 2% · SSR 8% · SR 25%)</div>
           <div>장착한 유물 3개가 매 생애의 확률과 수익을 비틉니다!</div>
         </div>
       </div>
@@ -674,13 +769,11 @@
       <!-- Owned Relics Equip List -->
       <div class="flex items-center justify-between pt-1">
         <span class="text-xs font-extrabold text-[var(--foreground)]">🎒 보유 유물 (클릭해 최대 3개 장착)</span>
-        <span id="gachaOwnedCount" class="text-xs text-[var(--muted-foreground)]">0/18</span>
+        <span id="gachaOwnedCount" class="text-xs text-[var(--muted-foreground)]">0/24</span>
       </div>
       <div id="gachaOwnedGrid" class="overflow-y-auto scroll-thin flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2 pr-1"></div>
     </div>
   </div>
-
-  <!-- Demo Shop modal removed for clean free-to-play experience -->
 
   <!-- ===================================================== -->
   <!-- MODAL: ENCYCLOPEDIA & HALL OF FAME                    -->
@@ -690,14 +783,14 @@
       <div class="flex items-center justify-between pb-2.5 border-b border-[var(--border)]">
         <div>
           <h3 class="text-base font-black text-[var(--foreground)]">📖 수집 도감 & 명예의 전당</h3>
-          <p id="dexProgressLabel" class="text-xs text-[var(--muted-foreground)]">유물 0/18 · 칭호 0/16</p>
+          <p id="dexProgressLabel" class="text-xs text-[var(--muted-foreground)]">유물 0/24 · 칭호 0/24</p>
         </div>
         <button type="button" onclick="closeModal('modalDex')" class="px-2.5 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-bold cursor-pointer">✕</button>
       </div>
 
       <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-        <button id="dexTabT" type="button" onclick="renderDex('titles')" class="py-1.5 rounded-lg text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">🏆 엔딩 칭호 (16)</button>
-        <button id="dexTabR" type="button" onclick="renderDex('relics')" class="py-1.5 rounded-lg text-xs font-extrabold text-[var(--muted-foreground)] cursor-pointer">🔮 전생 유물 (18)</button>
+        <button id="dexTabT" type="button" onclick="renderDex('titles')" class="py-1.5 rounded-lg text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">🏆 엔딩 칭호 (24)</button>
+        <button id="dexTabR" type="button" onclick="renderDex('relics')" class="py-1.5 rounded-lg text-xs font-extrabold text-[var(--muted-foreground)] cursor-pointer">🔮 전생 유물 (24)</button>
       </div>
 
       <div id="dexList" class="overflow-y-auto scroll-thin flex-1 space-y-2 pr-1"></div>
@@ -706,6 +799,39 @@
         <span>브라우저 자동 저장됨</span>
         <button id="btnResetMeta" type="button" class="text-[var(--error)] font-bold hover:underline cursor-pointer">데이터 초기화</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- MODAL: LIVE GLOBAL & DAILY RANKING BOARD              -->
+  <!-- ===================================================== -->
+  <div id="modalRanking" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-[500px] w-full max-h-[86vh] rounded-3xl bg-[var(--card)] border border-[var(--border)] p-5 shadow-2xl flex flex-col gap-3 anim-pop">
+      <div class="flex items-center justify-between pb-2.5 border-b border-[var(--border)]">
+        <div>
+          <h3 class="text-base font-black text-[var(--foreground)]">🏆 대한민국 인생 랭킹보드</h3>
+          <p id="rankSubLabel" class="text-xs text-[var(--muted-foreground)]">실시간 K-스낵게임즈 전당 · 순자산 기준</p>
+        </div>
+        <button type="button" onclick="closeModal('modalRanking')" class="px-2.5 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+        <button id="rankTabAll" type="button" onclick="renderRanking('all')" class="py-1.5 rounded-lg text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">🌐 전체 TOP 30</button>
+        <button id="rankTabDaily" type="button" onclick="renderRanking('daily')" class="py-1.5 rounded-lg text-xs font-extrabold text-[var(--muted-foreground)] cursor-pointer">🗓️ 오늘 시드</button>
+        <button id="rankTabMine" type="button" onclick="renderRanking('mine')" class="py-1.5 rounded-lg text-xs font-extrabold text-[var(--muted-foreground)] cursor-pointer">📜 내 기록</button>
+      </div>
+
+      <div id="rankMySummary" class="rounded-xl bg-[var(--background)] border border-[var(--border)] px-3 py-2 text-xs flex items-center justify-between">
+        <span class="text-[var(--muted-foreground)]">내 최고 순위</span>
+        <span id="rankMyBestVal" class="font-black text-[var(--primary)] tabular-nums">기록 없음</span>
+      </div>
+
+      <div id="rankList" class="overflow-y-auto scroll-thin flex-1 space-y-1.5 pr-1"></div>
+
+      <button type="button" onclick="closeModal('modalRanking'); document.getElementById('btnSpinBirth').click();"
+        class="w-full py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] font-black text-xs cursor-pointer tactile-btn">
+        🔥 지금 바로 기록 깨러 가기!
+      </button>
     </div>
   </div>
 
@@ -925,88 +1051,124 @@
     ];
 
     const RELICS = [
-      { id: 'ur_btc', rarity: 'UR', icon: '💾', name: '사토시의 분실 USB', desc: '초기 자산 +12억 & 매 라운드 투자 수익률 +14%', eff: { money: 120000, invest: 0.14, power: 8 } },
+      { id: 'ur_btc', rarity: 'UR', icon: '💾', name: '사토시의 분실 USB', desc: '초기 투자자산 +12억 & 매 라운드 투자 수익률 +14%', eff: { money: 120000, invest: 0.14, power: 8 } },
       { id: 'ur_chaebol', rarity: 'UR', icon: '👑', name: '재벌집 막내 DNA', desc: '최소 은수저 보장 & 초기 자산 +18억, 역량 +15', eff: { minSilver: true, money: 180000, power: 15 } },
+      { id: 'ur_gangnam_land', rarity: 'UR', icon: '🏯', name: '압구정 현대 등기권리증', desc: '초기 부동산 +15억 & 매 라운드 부동산 +10% 상승', eff: { re: 150000, reGrowth: 0.10, mental: 10 } },
       { id: 'ssr_apt', rarity: 'SSR', icon: '🏢', name: '압구정 재건축 딱지', desc: '초기 자산 +6억 & 라운드당 자산 자연 상승 +8%', eff: { money: 60000, invest: 0.08 } },
       { id: 'ssr_kaist', rarity: 'SSR', icon: '🧬', name: '영재원 수석 두뇌', desc: '초기 역량 +22 & 모든 시험·이직 성공률 +12%', eff: { power: 22, luck: 0.12 } },
       { id: 'ssr_tazza', rarity: 'SSR', icon: '🎰', name: '타짜의 황금 손목', desc: '로또·코인 잭팟 확률 대폭 상승 & 시드 +2억', eff: { luck: 0.18, money: 20000 } },
       { id: 'ssr_idol', rarity: 'SSR', icon: '🌟', name: '천년돌 비주얼', desc: '매 라운드 협찬 수익 +4,000만 & 멘탈 +15', eff: { roundCash: 4000, mental: 15 } },
+      { id: 'ssr_shield', rarity: 'SSR', icon: '📜', name: '전세사기 방패 등기부', desc: '대출 이자 50% 감면 & 위기/사기 손실 방어, 자산 +3억', eff: { money: 30000, luck: 0.10, mental: 12 } },
       { id: 'sr_daechi', rarity: 'SR', icon: '👜', name: '대치동 1타 로드맵', desc: '초기 역량 +15 & 자산 +8,000만', eff: { power: 15, money: 8000 } },
       { id: 'sr_quant', rarity: 'SR', icon: '📊', name: '여의도 퀀트 감각', desc: '투자 수익률 +7% & 시드 +1억', eff: { invest: 0.07, money: 10000 } },
       { id: 'sr_mental', rarity: 'SR', icon: '🛡️', name: '티타늄 멘탈', desc: '초기 멘탈 +22 & 매 라운드 멘탈 +4 회복', eff: { mental: 22, mentalRegen: 4 } },
       { id: 'sr_health', rarity: 'SR', icon: '🫀', name: '100세 무병장수', desc: '초기 건강 +22 & 매 라운드 건강 +4 회복', eff: { health: 22, healthRegen: 4 } },
       { id: 'sr_tube', rarity: 'SR', icon: '🎥', name: '실버버튼 채널', desc: '매 라운드 광고 부수입 +2,800만', eff: { roundCash: 2800 } },
+      { id: 'sr_insider', rarity: 'SR', icon: '📱', name: '여의도 찌라시 단톡방', desc: '행운 +9% & 주식/코인 투자 수익률 +6%', eff: { luck: 0.09, invest: 0.06 } },
       { id: 'r_vibe', rarity: 'R', icon: '💻', name: '바이브 코딩 마스터', desc: '초기 역량 +10 & 라운드당 부업 수익 +1,600만', eff: { power: 10, roundCash: 1600 } },
       { id: 'r_chungyak', rarity: 'R', icon: '🏠', name: '만점 청약통장', desc: '초기 자산 +4,500만 & 멘탈 +6', eff: { money: 4500, mental: 6 } },
       { id: 'r_pt', rarity: 'R', icon: '🏋️', name: '3대 500 헬창 근성', desc: '초기 건강 +14, 멘탈 +8', eff: { health: 14, mental: 8 } },
       { id: 'r_dividend', rarity: 'R', icon: '💵', name: '미국 배당주 습관', desc: '시드 +3,000만 & 투자 수익률 +4%', eff: { money: 3000, invest: 0.04 } },
+      { id: 'r_pension', rarity: 'R', icon: '🎫', name: '연금복권 당첨권', desc: '매 라운드 고정 +1,800만 & 멘탈 +6', eff: { roundCash: 1800, mental: 6 } },
+      { id: 'r_bus', rarity: 'R', icon: '🚌', name: '8학군 라이딩 근성', desc: '초기 역량 +12 & 건강 +6', eff: { power: 12, health: 6 } },
       { id: 'n_alba', rarity: 'N', icon: '🏪', name: '편의점 야간 알바', desc: '초기 자산 +1,500만, 역량 +4', eff: { money: 1500, power: 4 } },
       { id: 'n_coffee', rarity: 'N', icon: '☕', name: '아아 수혈 체질', desc: '역량 +6, 건강 +5', eff: { power: 6, health: 5 } },
-      { id: 'n_clover', rarity: 'N', icon: '🍀', name: '네잎클로버 부적', desc: '모든 능력치 +4, 행운 +4%', eff: { power: 4, health: 4, mental: 4, luck: 0.04 } }
+      { id: 'n_clover', rarity: 'N', icon: '🍀', name: '네잎클로버 부적', desc: '모든 능력치 +4, 행운 +4%', eff: { power: 4, health: 4, mental: 4, luck: 0.04 } },
+      { id: 'n_kfirst', rarity: 'N', icon: '🎒', name: 'K-장남/장녀의 책임감', desc: '멘탈 +8, 역량 +5, 초기 시드 +1,000만', eff: { mental: 8, power: 5, money: 1000 } }
     ];
 
     const TITLES = [
+      { id: 'legend_100', tier: 'SSS', title: '대한민국 0.01% 전설의 100억 클럽', cond: '최종 순자산 100억 이상 달성' },
       { id: 'dirt_god', tier: 'SSS', title: '흙수저로 강남 뚫은 전설의 슈퍼리치', cond: '동/흙수저로 최종 자산 30억 이상' },
       { id: 'imf_king', tier: 'SSS', title: '1997 IMF를 집어삼킨 위기의 황제', cond: 'IMF 모드에서 자산 20억 이상 완주' },
+      { id: 'chaos_god', tier: 'SSS', title: '2026 AI 광풍을 지배한 승부사', cond: '2026 AI 모드에서 자산 40억 이상 완주' },
       { id: 'chaebol', tier: 'SSS', title: '대한민국 상위 0.1% 초부유층', cond: '최종 순자산 50억 이상 달성' },
       { id: 'lotto', tier: 'SS', title: '로또 1등으로 팔자 고친 천운아', cond: '로또 1등 당첨 후 생존' },
       { id: 'coin_mars', tier: 'SS', title: '화성 갈끄니까! 코인 10배 신화', cond: '코인 10배 잭팟 달성' },
       { id: 'unicorn', tier: 'SS', title: '판교 유니콘 스타트업 창업주', cond: '창업 성공 CEO & 자산 20억 이상' },
+      { id: 'landlord', tier: 'SS', title: '성수·강남 다주택 조물주 위 건물주', cond: '부동산 자산 25억 이상 보유 완주' },
       { id: 'gangnam', tier: 'S', title: '서울 자가에 연금까지 갖춘 승리자', cond: '최종 자산 15억 이상 달성' },
       { id: 'sky_elite', tier: 'S', title: 'SKY 출신 대한민국 핵심 엘리트', cond: 'SKY 합격 & 연봉 1.4억 이상' },
+      { id: 'combo_master', tier: 'S', title: '실수 없는 인생 설계자 (콤보 장인)', cond: '최대 5콤보 이상 달성 후 완주' },
       { id: 'fire', tier: 'A', title: '50대 조기은퇴 파이어족의 교과서', cond: '파이어 선언 & 자산 10억 이상' },
       { id: 'civil', tier: 'A', title: '흔들리지 않는 철밥통 공직자', cond: '공무원 트랙으로 안정적 완주' },
       { id: 'happy_king', tier: 'A', title: '돈보다 소확행! 행복지수 만렙', cond: '최종 멘탈 95 이상으로 완주' },
+      { id: 'healthy_king', tier: 'A', title: '병원비 0원! 100세 무병장수 달인', cond: '최종 건강 95 이상으로 완주' },
+      { id: 'daechi_parent', tier: 'B', title: '자녀 의대 보낸 대치동 1타 학부모', cond: '결혼 후 자산 8억 이상으로 완주' },
       { id: 'middle', tier: 'B', title: '치열하게 버텨낸 대한민국 중산층', cond: '자산 5억 이상으로 인생 완주' },
       { id: 'citizen', tier: 'B', title: '묵묵히 제 몫을 다한 갓생 소시민', cond: '평범하고 성실하게 12라운드 완주' },
+      { id: 'debt_survivor', tier: 'B', title: '빚더미를 뚫고 살아남은 오뚝이', cond: '부활 후 12라운드 완주 성공' },
       { id: 'han_river', tier: 'F', title: '한강 물 온도 체크하러 간 야수', cond: '코인 청산 이후 마이너스 자산 엔딩' },
+      { id: 'bankrupt', tier: 'F', title: '영끌 파산으로 신용불량 엔딩', cond: '과도한 대출/파산으로 중도 마감' },
       { id: 'burnout', tier: 'C', title: '번아웃으로 은둔한 현대인의 자화상', cond: '멘탈 0으로 중도 마감' },
       { id: 'overwork', tier: 'C', title: '너무 일찍 져버린 청춘의 별', cond: '건강 0으로 중도 마감' }
     ];
 
+    const MACRO_CYCLES = [
+      { id: 'ai_boom', title: '🚀 AI·반도체 슈퍼사이클', desc: '빅테크·주식·스타트업 투자 수익 +40%, 성공률 +10%', stockMult: 1.4, reMult: 1.0, luckBonus: 0.08 },
+      { id: 're_bull', title: '🏠 강남·서울 부동산 불장', desc: '부동산 보유분 +12% 자동 상승 & 영끌 성공률 +12%', stockMult: 1.0, reMult: 1.12, luckBonus: 0.05 },
+      { id: 'high_rate', title: '🧊 고금리·영끌 긴축기', desc: '대출 이자 부담 증가! 현금·배당 방어 전략이 유리', stockMult: 0.85, reMult: 0.94, luckBonus: -0.05 },
+      { id: 'coin_mania', title: '🪙 코인·테마주 광풍장', desc: '코인 선물 대박 확률 급상승! 단, 사기·청산 주의', stockMult: 1.35, reMult: 1.0, luckBonus: 0.10 },
+      { id: 'recession', title: '📉 경기 침체·구조조정기', desc: '고위험 창업·투자는 위험! 공무원·안전자산 방어 유리', stockMult: 0.8, reMult: 0.96, luckBonus: -0.06 },
+      { id: 'k_boom', title: '🌸 K-컬처·내수 호황기', desc: '유튜브·자영업·연봉 협상 대박! 매 라운드 멘탈 +3', stockMult: 1.15, reMult: 1.05, luckBonus: 0.06 }
+    ];
+
     const NAMES = ['김도윤', '이서연', '박하준', '최지우', '정시우', '강서윤', '조은우', '윤하은', '한주원', '오수아'];
 
+    function syncNetWorth(g) {
+      g.netWorth = Math.round((g.cash || 0) + (g.realEstate || 0) + (g.stocks || 0) - (g.debt || 0));
+    }
+    function addCash(g, amt) { g.cash = Math.round((g.cash || 0) + amt); syncNetWorth(g); }
+    function addRe(g, amt) { g.realEstate = Math.round((g.realEstate || 0) + amt); syncNetWorth(g); }
+    function addStock(g, amt) { g.stocks = Math.round((g.stocks || 0) + amt); syncNetWorth(g); }
+    function addDebt(g, amt) { g.debt = Math.max(0, Math.round((g.debt || 0) + amt)); syncNetWorth(g); }
+
     /* =====================================================================
-     * 5. 12-ROUND K-REALITY EVENT DECK (Fresh variants every run!)
+     * 5. 12-ROUND K-REALITY EVENT DECK (40+ Concrete, Era & State Branching!)
      * ===================================================================== */
     function getRoundEvent(round, g) {
-      const luck = (g.dna.luck || 0) + (g.mods.luck || 0);
+      const macroLuck = g.macro ? (g.macro.luckBonus || 0) : 0;
+      const comboLuck = g.combo >= 5 ? 0.10 : g.combo >= 3 ? 0.05 : 0;
+      const luck = (g.dna.luck || 0) + (g.mods.luck || 0) + macroLuck + comboLuck;
+      const stockMult = (g.macro ? g.macro.stockMult : 1.0) * (g.mode === 'chaos' ? 1.25 : 1.0);
       const imfTax = g.mode === 'imf' ? 1.5 : 1.0;
+      const isImf = g.mode === 'imf';
+
+      const pctTag = (p) => Math.round(clamp(p * 100, 12, 95));
 
       const decks = {
         1: [ // 8세 유년기
           {
             age: 8, tag: '유년기 갈림길',
-            title: '초등 입학! 엄마의 교육 노선 선택',
-            desc: '옆집 영희는 벌써 영어유치원에 코딩 학원까지 다닌다는데... 나의 첫 스타트는?',
+            title: isImf ? '1986년 초등 입학! 피아노·주산 학원 노선' : '초등 입학! 엄마의 교육 노선 선택',
+            desc: isImf
+              ? '동네 친구들은 주산·웅변 학원에 다닌다는데, 나의 첫 출발은?'
+              : '옆집 영희는 벌써 영어유치원에 코딩 학원까지 다닌다는데... 나의 첫 스타트는?',
             choices: [
               {
-                label: '📚 대치동 선행 풀코스 등록',
+                label: isImf ? '🧮 주산·속독·웅변 학원 풀코스' : '📚 대치동 선행 풀코스 등록',
                 tags: ['역량 +14', '멘탈 -8', `-${Math.round(600 * imfTax)}만`],
-                tone: 'primary',
                 run: () => {
-                  g.netWorth -= Math.round(600 * imfTax);
+                  addCash(g, -Math.round(600 * imfTax));
                   g.power = clamp(g.power + 14); g.mental = clamp(g.mental - 8);
-                  return { ok: true, msg: '초등 1학년부터 미적분 맛보기! 역량이 폭풍 성장했습니다.' };
+                  return { ok: true, msg: '초등학생 때부터 압도적 선행 학습! 역량이 폭풍 성장했습니다.' };
                 }
               },
               {
-                label: '🎥 키즈 유튜버 도전 (장난감 리뷰)',
-                tags: [`성공 ${Math.round(clamp((0.45 + luck) * 100, 20, 92))}%`, '대박 +3,500만'],
-                tone: 'warning',
+                label: isImf ? '📺 어린이 퀴즈왕·웅변대회 도전' : '🎥 키즈 유튜버 도전 (장난감 리뷰)',
+                tags: [`성공 ${pctTag(0.45 + luck)}%`, '대박 +3,500만'],
                 run: () => {
                   if (rng() < 0.45 + luck) {
-                    g.netWorth += 3500; g.mental = clamp(g.mental + 8);
-                    return { ok: true, jackpot: true, msg: '🔥 영상이 알고리즘을 탔습니다! 광고 수익 +3,500만 원!' };
+                    addCash(g, 3500); g.mental = clamp(g.mental + 8);
+                    return { ok: true, jackpot: true, msg: '🔥 전국구 스타 등극! 상금·협찬 +3,500만 원!' };
                   }
                   g.mental = clamp(g.mental - 4);
-                  return { ok: false, msg: '조회수 17회(할머니 포함)... 그래도 영상 편집 감각을 익혔습니다.' };
+                  return { ok: false, msg: '예선 탈락... 그래도 남들 앞에 서는 깡이 생겼습니다.' };
                 }
               },
               {
                 label: '⚽ 운동장에서 뛰어놀며 체력 몰빵',
                 tags: ['건강 +14', '멘탈 +10', '비용 0원'],
-                tone: 'success',
                 run: () => {
                   g.health = clamp(g.health + 14); g.mental = clamp(g.mental + 10);
                   return { ok: true, msg: '강철 체력과 튼튼한 멘탈을 다졌습니다!' };
@@ -1020,50 +1182,111 @@
             desc: '명절마다 모은 세뱃돈이 꽤 쌓였습니다. 이 돈을 어떻게 할까요?',
             choices: [
               {
-                label: '📈 "엄마, 내 이름으로 삼성전자 사주세요"',
-                tags: ['초기 투자', '대박 +2,400만'],
-                tone: 'primary',
+                label: '📈 "엄마, 내 이름으로 우량주 사주세요"',
+                tags: ['주식 투자', `대박 +${Math.round(2400 * stockMult)}만`],
                 run: () => {
-                  const win = rng() < 0.65 + luck;
-                  if (win) { g.netWorth += 2400; g.power = clamp(g.power + 6); return { ok: true, msg: '📈 10년 뒤 주가가 8배! 조기 경제 교육 대성공 (+2,400만)' }; }
-                  g.netWorth += 400; return { ok: true, msg: '무난하게 원금 이상은 지켰습니다 (+400만).' };
+                  if (rng() < 0.65 + luck) {
+                    const gain = Math.round(2400 * stockMult);
+                    addStock(g, gain); g.power = clamp(g.power + 6);
+                    return { ok: true, msg: `📈 10년 뒤 주가가 8배! 조기 경제 교육 대성공 (+${formatKRW(gain)})` };
+                  }
+                  addCash(g, 400); return { ok: true, msg: '무난하게 원금 이상은 지켰습니다 (+400만).' };
                 }
               },
               {
-                label: '🎮 최신 게임기 풀세트 플렉스',
+                label: isImf ? '🕹️ 패미컴·미니카 풀세트 플렉스' : '🎮 최신 게임기 풀세트 플렉스',
                 tags: ['멘탈 +16', '역량 +3'],
-                tone: 'success',
                 run: () => {
                   g.mental = clamp(g.mental + 16); g.power = clamp(g.power + 3);
                   return { ok: true, msg: '반 최고의 인싸가 되었습니다! 멘탈이 든든합니다.' };
                 }
               }
             ]
+          },
+          {
+            age: 8, tag: '동네 영재 발굴',
+            title: '담임 선생님이 "아이큐가 상위 1% 같아요!"라고 연락왔다',
+            desc: '영재원 시험을 보거나, 차라리 예체능으로 밀어줄 수 있는 기회입니다.',
+            choices: [
+              {
+                label: '🧠 영재원 집중 대비반 등록',
+                tags: [`합격 ${pctTag(0.50 + g.power * 0.004)}%`, '역량 +18'],
+                run: () => {
+                  if (rng() < 0.50 + g.power * 0.004 + luck) {
+                    g.power = clamp(g.power + 18); g.mental = clamp(g.mental + 6);
+                    return { ok: true, jackpot: true, msg: '🧠 영재원 수석 합격! 두뇌 스펙이 수직 상승했습니다.' };
+                  }
+                  g.mental = clamp(g.mental - 6); g.power = clamp(g.power + 6);
+                  return { ok: false, msg: '아깝게 떨어졌지만 공부 습관이 잡혔습니다.' };
+                }
+              },
+              {
+                label: '🎨 자유로운 창의력 미술·예체능 키우기',
+                tags: ['멘탈 +14', '건강 +6', '역량 +6'],
+                run: () => {
+                  g.mental = clamp(g.mental + 14); g.health = clamp(g.health + 6); g.power = clamp(g.power + 6);
+                  return { ok: true, msg: '스트레스 제로! 감성과 창의력이 풍부하게 자랐습니다.' };
+                }
+              }
+            ]
           }
         ],
-        2: [ // 15세 사춘기
-          {
+        2: [ // 15세 사춘기 (중학생)
+          isImf ? {
+            age: 15, tag: '1993년 중2병',
+            title: '모뎀 PC통신 하이텔에서 알게 된 "코스닥 닷컴"',
+            desc: '컴퓨터 천재 형이 곧 인터넷 시대가 온다며 용돈을 모으라고 합니다.',
+            choices: [
+              {
+                label: '💻 HTML·홈페이지 제작 알바 뛰어보기',
+                tags: [`성공 ${pctTag(0.55 + luck)}%`, '현금 +4,500만', '역량 +10'],
+                run: () => {
+                  if (rng() < 0.55 + luck) {
+                    addCash(g, 4500); g.power = clamp(g.power + 10);
+                    return { ok: true, jackpot: true, msg: '💻 중학생 웹마스터로 용돈 대박! +4,500만 원 & IT 역량 확보!' };
+                  }
+                  g.power = clamp(g.power + 6); g.mental = clamp(g.mental - 5);
+                  return { ok: false, msg: '전화요금 폭탄으로 등짝 스매싱! 그래도 코딩 감각은 남았습니다.' };
+                }
+              },
+              {
+                label: '📖 특목고·과학고 대비 전교 1등 올인',
+                tags: ['역량 +15', '건강 -6'],
+                run: () => {
+                  g.power = clamp(g.power + 15); g.health = clamp(g.health - 6);
+                  return { ok: true, msg: '명문고 진학의 발판을 완벽히 다졌습니다.' };
+                }
+              },
+              {
+                label: '🎸 서태지 팬클럽 & 스쿨밴드 활동',
+                tags: ['멘탈 +14', '건강 +6', '역량 +4'],
+                run: () => {
+                  g.mental = clamp(g.mental + 14); g.health = clamp(g.health + 6); g.power = clamp(g.power + 4);
+                  return { ok: true, msg: '학창 시절 최고의 낭만과 인맥을 얻었습니다.' };
+                }
+              }
+            ]
+          } : {
             age: 15, tag: '중2병의 기적',
             title: 'PC방 형이 알려준 정체불명의 "비트코인"',
-            desc: '2013년, 용돈 50만 원으로 비트코인 2개를 살 수 있다고 합니다. 사기 아닐까요?',
+            desc: '용돈 50만 원으로 비트코인 2개를 살 수 있다고 합니다. 사기 아닐까요?',
             choices: [
               {
                 label: '🪙 용돈 털어 비트코인 매수 후 USB 봉인',
-                tags: [`성공 ${Math.round(clamp((0.42 + luck) * 100, 20, 90))}%`, '대박 +4억'],
-                tone: 'warning',
+                tags: [`성공 ${pctTag(0.42 + luck)}%`, `대박 +${Math.round(35000 * stockMult / 10000)}억`],
                 run: () => {
                   if (rng() < 0.42 + luck) {
-                    g.netWorth += 40000; g.mental = clamp(g.mental + 10);
-                    return { ok: true, jackpot: true, msg: '🚀 USB를 끝까지 지켜냈습니다! 훗날 4억 원의 전설 시드머니 확보!' };
+                    const gain = Math.round(35000 * stockMult);
+                    addStock(g, gain); g.mental = clamp(g.mental + 10);
+                    return { ok: true, jackpot: true, msg: `🚀 USB를 끝까지 지켜냈습니다! 투자 자산 +${formatKRW(gain)} 확보!` };
                   }
-                  g.netWorth -= 100; g.mental = clamp(g.mental - 6);
+                  addCash(g, -100); g.mental = clamp(g.mental - 6);
                   return { ok: false, msg: '비밀번호를 까먹어 영원히 잠겼습니다... 아 눈물나.' };
                 }
               },
               {
                 label: '📖 정신 차리고 전교 1등 내신 올인',
                 tags: ['역량 +14', '건강 -6'],
-                tone: 'primary',
                 run: () => {
                   g.power = clamp(g.power + 14); g.health = clamp(g.health - 6);
                   return { ok: true, msg: '특목고·명문대 코스를 밟을 탄탄한 실력을 쌓았습니다.' };
@@ -1072,10 +1295,37 @@
               {
                 label: '🎸 밴드부 & 학생회장 활동',
                 tags: ['멘탈 +12', '건강 +6', '역량 +5'],
-                tone: 'success',
                 run: () => {
                   g.mental = clamp(g.mental + 12); g.health = clamp(g.health + 6); g.power = clamp(g.power + 5);
                   return { ok: true, msg: '학창 시절 최고의 추억과 평생 갈 인맥을 얻었습니다.' };
+                }
+              }
+            ]
+          },
+          {
+            age: 15, tag: '청소년 승부수',
+            title: '전국 올림피아드·해커톤 대회 공고가 떴다!',
+            desc: '입상하면 특목고·SKY 수시 프리패스라는 소문이 돕니다.',
+            choices: [
+              {
+                label: '🏆 밤새워 대회 준비 올인',
+                tags: [`수상 ${pctTag(0.48 + g.power * 0.004 + luck)}%`, '역량 +16', '건강 -8'],
+                run: () => {
+                  g.health = clamp(g.health - 8);
+                  if (rng() < 0.48 + g.power * 0.004 + luck) {
+                    g.power = clamp(g.power + 16); addCash(g, 1500);
+                    return { ok: true, jackpot: true, msg: '🥇 전국 금상 수상! 상금 +1,500만 원과 압도적 스펙!' };
+                  }
+                  g.power = clamp(g.power + 7);
+                  return { ok: false, msg: '입상은 못 했지만 문제해결 능력이 크게 늘었습니다.' };
+                }
+              },
+              {
+                label: '👟 운동부·체대 입시 테스트 도전',
+                tags: ['건강 +16', '멘탈 +10'],
+                run: () => {
+                  g.health = clamp(g.health + 16); g.mental = clamp(g.mental + 10);
+                  return { ok: true, msg: '지치지 않는 강철 체력을 완성했습니다!' };
                 }
               }
             ]
@@ -1084,13 +1334,14 @@
         3: [ // 19세 수능 빅매치
           {
             age: 19, tag: '운명의 수능',
-            title: '19세, 대한민국 인생 첫 빅매치!',
-            desc: `현재 역량 ${g.power}점으로 수능 시험장에 들어갑니다. 어떤 승부를 걸까요?`,
+            title: isImf ? '1997년 IMF 직격탄! 19세의 갈림길' : '19세, 대한민국 인생 첫 빅매치!',
+            desc: isImf
+              ? `IMF 외환위기로 집안 사정이 흔들립니다. 역량 ${g.power}점으로 어떤 승부를 걸까요?`
+              : `현재 역량 ${g.power}점으로 수능 시험장에 들어갑니다. 어떤 승부를 걸까요?`,
             choices: [
               {
                 label: '✍️ SKY / 의대 상향 지원 승부수',
-                tags: [`합격률 ${clamp(g.power - 8 + Math.round(luck * 40), 15, 95)}%`, '초봉 ↑↑'],
-                tone: 'primary',
+                tags: [`합격률 ${pctTag((g.power - 8) / 100 + luck * 0.4)}%`, '초봉 ↑↑'],
                 run: () => {
                   const p = clamp(g.power - 8 + Math.round(luck * 40), 15, 95);
                   if (rInt(1, 100) <= p) {
@@ -1099,32 +1350,64 @@
                     return { ok: true, jackpot: true, msg: '🎊 SKY 최종 합격! 부모님이 플래카드를 거셨습니다!' };
                   }
                   g.edu = '인서울'; g.job = '인서울 대학생'; g.mental = clamp(g.mental - 8);
-                  if (g.spoon.id === 'dirt') g.netWorth -= 1200;
+                  if (g.spoon.id === 'dirt') addDebt(g, 1200);
                   return { ok: false, msg: '아쉽게 SKY는 미끄러져 인서울 4년제로 진학했습니다.' };
                 }
               },
               {
                 label: '💼 대학 포기! 19세 고졸 공채·기술직 조기취업',
-                tags: ['연봉 3,800만 즉시 시작', '학자금 0원'],
-                tone: 'success',
+                tags: ['연봉 3,800만 즉시 시작', '현금 +4,500만'],
                 run: () => {
                   g.edu = '고졸'; g.job = '고졸 공채 베테랑'; g.salary = 3800; g.peakSalary = Math.max(g.peakSalary, 3800);
-                  g.netWorth += 4500; g.milestones.push('19세 조기취업 시드 선점');
+                  addCash(g, 4500); g.milestones.push('19세 조기취업 시드 선점');
                   return { ok: true, msg: '남들 등록금 낼 때 먼저 4,500만 원과 경력을 쌓았습니다!' };
                 }
               },
               {
                 label: '🎤 대형 기획사 아이돌 연습생 오디션',
-                tags: [`데뷔 ${Math.round(clamp((0.28 + luck) * 100, 15, 85))}%`, '성공 시 +6억'],
-                tone: 'warning',
+                tags: [`데뷔 ${pctTag(0.28 + luck)}%`, '성공 시 +6억'],
                 run: () => {
                   if (rng() < 0.28 + luck) {
                     g.edu = '아이돌'; g.job = '정상급 아이돌'; g.salary = 15000; g.peakSalary = Math.max(g.peakSalary, 15000);
-                    g.netWorth += 60000; g.milestones.push('19세 아이돌 전격 데뷔');
-                    return { ok: true, jackpot: true, msg: '🌟 데뷔곡 빌보드 진입!! 단숨에 영앤리치 반열 (+6억)' };
+                    addCash(g, 60000); g.milestones.push('19세 아이돌 전격 데뷔');
+                    return { ok: true, jackpot: true, msg: '🌟 데뷔곡 음원 1위 올킬!! 단숨에 영앤리치 반열 (+6억)' };
                   }
                   g.edu = '고졸'; g.job = '알바생'; g.mental = clamp(g.mental - 10);
                   return { ok: false, msg: '데뷔조 최종 탈락... 그래도 춤 실력과 깡은 남았습니다.' };
+                }
+              }
+            ]
+          },
+          {
+            age: 19, tag: '글로벌 루트',
+            title: '해외 명문대 장학금 vs 국내 의치한약수 도전!',
+            desc: '인생의 판을 처음부터 크게 짤 수 있는 갈림길입니다.',
+            choices: [
+              {
+                label: '✈️ 미국/해외 명문대 전액 장학금 도전',
+                tags: [`합격 ${pctTag(0.35 + g.power * 0.005 + luck)}%`, '역량 +18'],
+                run: () => {
+                  if (rng() < 0.35 + g.power * 0.005 + luck) {
+                    g.edu = 'SKY'; g.job = '해외 명문대 유학생'; g.power = clamp(g.power + 18);
+                    addCash(g, 5000); g.milestones.push('19세 해외 명문대 장학생');
+                    return { ok: true, jackpot: true, msg: '✈️ 전액 장학금 합격! 글로벌 빅테크 직행 티켓 확보!' };
+                  }
+                  g.edu = '인서울'; g.job = '인서울 대학생'; g.mental = clamp(g.mental - 6);
+                  return { ok: false, msg: '토플 점수 2점 차로 낙방... 국내 대학으로 선회했습니다.' };
+                }
+              },
+              {
+                label: '🩺 재수해서라도 의대/전문직 직행 노리기',
+                tags: [`성공 ${pctTag(0.42 + g.power * 0.004 + luck)}%`, '멘탈 -10'],
+                run: () => {
+                  g.mental = clamp(g.mental - 10);
+                  if (rng() < 0.42 + g.power * 0.004 + luck) {
+                    g.edu = 'SKY'; g.job = '의예과 학생'; g.power = clamp(g.power + 15);
+                    g.milestones.push('19세 의대 합격');
+                    return { ok: true, jackpot: true, msg: '🩺 의대 최종 합격! 대한민국 최고 안정 전문직 예약!' };
+                  }
+                  g.edu = '인서울'; g.job = '인서울 대학생';
+                  return { ok: false, msg: '1년 더 버텼지만 아쉽게 인서울 공대에 진학했습니다.' };
                 }
               }
             ]
@@ -1133,17 +1416,16 @@
         4: [ // 24세 취업 전쟁
           {
             age: 24, tag: '취업 전쟁',
-            title: '24세, 첫 직장 커리어 선택의 순간',
-            desc: g.mode === 'imf'
-              ? 'IMF 외환위기로 공채 문이 꽁꽁 닫혔습니다! 어디로 뚫고 들어갈까요?'
+            title: isImf ? 'IMF 구조조정 한파! 첫 직장 뚫기' : '24세, 첫 직장 커리어 선택의 순간',
+            desc: isImf
+              ? '공채 문이 꽁꽁 닫혔습니다! 안정이냐 벤처냐, 어디로 뚫고 들어갈까요?'
               : `학력 [${g.edu}]과 역량 ${g.power}점을 무기로 대한민국 취업 시장에 뛰어듭니다.`,
             choices: [
               {
-                label: '🏢 대기업 / 네카라쿠배 공채 도전',
-                tags: [`합격 ${clamp(g.power + (g.edu === 'SKY' ? 18 : 4) - (g.mode === 'imf' ? 15 : 8), 18, 94)}%`, '초봉 6,200만'],
-                tone: 'primary',
+                label: isImf ? '🏢 4대 그룹 대기업 공채 도전' : '🏢 대기업 / 네카라쿠배 공채 도전',
+                tags: [`합격 ${pctTag((g.power + (g.edu === 'SKY' ? 18 : 4) - (isImf ? 15 : 8)) / 100)}%`, '초봉 6,200만'],
                 run: () => {
-                  const p = clamp(g.power + (g.edu === 'SKY' ? 18 : 4) - (g.mode === 'imf' ? 15 : 8), 18, 94);
+                  const p = clamp(g.power + (g.edu === 'SKY' ? 18 : 4) - (isImf ? 15 : 8), 18, 94);
                   if (rInt(1, 100) <= p) {
                     g.jobTier = 'bigtech'; g.job = '빅테크·대기업 사원'; g.salary = Math.max(g.salary, 6200);
                     g.peakSalary = Math.max(g.peakSalary, g.salary); g.health = clamp(g.health - 6);
@@ -1157,8 +1439,7 @@
               },
               {
                 label: '🏛️ 9급·7급 공무원 철밥통 시험',
-                tags: ['안정적 연봉 4,000만', '멘탈 +8'],
-                tone: 'success',
+                tags: ['연봉 4,000만', '멘탈 +8', '안정 방어'],
                 run: () => {
                   g.jobTier = 'civil'; g.job = '공무원 주무관'; g.salary = Math.max(g.salary, 4000);
                   g.peakSalary = Math.max(g.peakSalary, g.salary); g.mental = clamp(g.mental + 8);
@@ -1167,14 +1448,49 @@
                 }
               },
               {
-                label: '🚀 판교 초기 AI 스타트업 스톡옵션 합류',
+                label: isImf ? '🚀 테헤란로 1세대 IT 벤처 합류' : '🚀 판교 초기 AI 스타트업 스톡옵션 합류',
                 tags: ['연봉 4,800만', '스톡옵션 대박 기회'],
-                tone: 'warning',
                 run: () => {
-                  g.jobTier = 'startup'; g.job = '판교 스타트업 리드'; g.salary = Math.max(g.salary, 4800);
+                  g.jobTier = 'startup'; g.job = '스타트업 핵심 멤버'; g.salary = Math.max(g.salary, 4800);
                   g.peakSalary = Math.max(g.peakSalary, g.salary); g.power = clamp(g.power + 10); g.health = clamp(g.health - 8);
                   g.hasStockOption = true;
                   return { ok: true, msg: '🚀 주 60시간 갈아 넣으며 스톡옵션과 미친 성장 속도를 얻었습니다!' };
+                }
+              }
+            ]
+          },
+          {
+            age: 24, tag: '스페셜 커리어',
+            title: '여의도 증권사 딜러 vs 전문직(회계사·변호사) 고시!',
+            desc: '돈 냄새가 나는 여의도와 평생 라이선스 사이에서 고민이 깊어집니다.',
+            choices: [
+              {
+                label: '📈 여의도 증권사·자산운용사 트레이더 입사',
+                tags: [`입사 ${pctTag(0.50 + g.power * 0.004 + luck)}%`, '초봉 7,500만'],
+                run: () => {
+                  if (rng() < 0.50 + g.power * 0.004 + luck) {
+                    g.jobTier = 'bigtech'; g.job = '여의도 펀드매니저'; g.salary = Math.max(g.salary, 7500);
+                    g.peakSalary = Math.max(g.peakSalary, g.salary); g.mental = clamp(g.mental - 8);
+                    g.milestones.push('24세 여의도 입성');
+                    return { ok: true, jackpot: true, msg: '📈 여의도 입성 성공! 연봉 7,500만 + 성과급 잭팟 노린다!' };
+                  }
+                  g.jobTier = 'sme'; g.job = '일반 사무직'; g.salary = Math.max(g.salary, 3600);
+                  return { ok: false, msg: '인턴 전환 실패... 일반 기업 재무팀으로 입사했습니다.' };
+                }
+              },
+              {
+                label: '⚖️ 2년 각오하고 CPA/로스쿨 전문직 시험 올인',
+                tags: [`합격 ${pctTag(0.45 + g.power * 0.004 + luck)}%`, '초봉 9,000만'],
+                run: () => {
+                  g.health = clamp(g.health - 10);
+                  if (rng() < 0.45 + g.power * 0.004 + luck) {
+                    g.jobTier = 'bigtech'; g.job = '전문직 (회계사/변호사)'; g.salary = Math.max(g.salary, 9000);
+                    g.peakSalary = Math.max(g.peakSalary, g.salary);
+                    g.milestones.push('24세 전문직 자격증 취득');
+                    return { ok: true, jackpot: true, msg: '⚖️ 최종 합격! 평생 굶지 않는 최상위 라이선스 획득!' };
+                  }
+                  g.jobTier = 'sme'; g.job = '중견기업 사원'; g.salary = Math.max(g.salary, 3800); g.mental = clamp(g.mental - 10);
+                  return { ok: false, msg: '아깝게 낙방 후 중견기업에 취직했습니다.' };
                 }
               }
             ]
@@ -1183,45 +1499,74 @@
         5: [ // 28세 첫 시드머니 승부
           {
             age: 28, tag: '20대 후반 승부',
-            title: '모아둔 시드머니, 어디에 태울까?',
+            title: isImf ? '2006년 코스닥·펀드 열풍! 시드머니 어디에?' : '모아둔 시드머니, 어디에 태울까?',
             desc: '월급만 모으다간 평생 벼락거지라는 말이 귓가에 맴돕니다.',
             choices: [
               {
-                label: '🤖 엔비디아·미국 빅테크 집중 투자',
-                tags: [`성공 ${Math.round(clamp((0.62 + luck) * 100, 30, 94))}%`, '자산 1.6배'],
-                tone: 'primary',
+                label: isImf ? '🔥 차이나 펀드·삼성전자 집중 매수' : '🤖 엔비디아·미국 빅테크 집중 투자',
+                tags: [`성공 ${pctTag(0.60 + luck)}%`, '주식 자산 1.8배'],
                 run: () => {
-                  const base = Math.max(4000, Math.round(Math.max(0, g.netWorth) * 0.55));
-                  if (rng() < 0.62 + luck) {
-                    const gain = Math.round(base * 0.9);
-                    g.netWorth += gain;
-                    return { ok: true, jackpot: gain >= 20000, msg: `📈 AI 랠리 대폭발! 투자 수익 +${formatKRW(gain)}` };
+                  const base = Math.max(4000, Math.round(Math.max(0, g.cash) * 0.6));
+                  if (rng() < 0.60 + luck) {
+                    const gain = Math.round(base * 0.9 * stockMult);
+                    addStock(g, gain);
+                    return { ok: true, jackpot: gain >= 20000, msg: `📈 메가 랠리 적중! 주식 수익 +${formatKRW(gain)}` };
                   }
                   const loss = Math.round(base * 0.4);
-                  g.netWorth -= loss; g.mental = clamp(g.mental - 10);
+                  addCash(g, -loss); g.mental = clamp(g.mental - 10);
                   return { ok: false, msg: `📉 고점 판독기 등극... -${formatKRW(loss)} 손절했습니다.` };
                 }
               },
               {
-                label: '🍫 유행 디저트(두바이초콜릿·요아정) 부업 창업',
-                tags: [`대박 ${Math.round(clamp((0.46 + luck) * 100, 20, 90))}%`, '+2.5억 or -5,000만'],
-                tone: 'warning',
+                label: isImf ? '☕ 강남 테이크아웃 원두커피점 부업 창업' : '🍫 유행 디저트·무인매장 부업 창업',
+                tags: [`대박 ${pctTag(0.46 + luck)}%`, '+2.5억 or -5,000만'],
                 run: () => {
                   if (rng() < 0.46 + luck) {
-                    g.netWorth += 25000; g.health = clamp(g.health - 8);
+                    addCash(g, 25000); g.health = clamp(g.health - 8);
                     return { ok: true, jackpot: true, msg: '🔥 오픈런 줄 서는 핫플 등극! 순수익 +2억 5,000만 원!' };
                   }
-                  g.netWorth -= 5000; g.health = clamp(g.health - 6); g.mental = clamp(g.mental - 8);
-                  return { ok: false, msg: '유행이 3개월 만에 식어버렸습니다... 권리금 -5,000만 원 손실.' };
+                  addCash(g, -5000); g.health = clamp(g.health - 6); g.mental = clamp(g.mental - 8);
+                  return { ok: false, msg: '유행이 식어버렸습니다... 권리금 -5,000만 원 손실.' };
                 }
               },
               {
-                label: '🏦 예적금 + S&P500 안전 적립식',
+                label: '🏦 예적금 + 배당주 안전 적립식',
                 tags: ['확정 +6,000만', '멘탈 +8'],
-                tone: 'success',
                 run: () => {
-                  g.netWorth += 6000; g.mental = clamp(g.mental + 8);
+                  addCash(g, 6000); g.mental = clamp(g.mental + 8);
                   return { ok: true, msg: '발 뻗고 푹 자면서 착실히 +6,000만 원을 불렸습니다.' };
+                }
+              }
+            ]
+          },
+          {
+            age: 28, tag: '돌발 위기!',
+            title: '🚨 전세 만기 직전! 집주인이 연락두절이다?!',
+            desc: '요즘 뉴스에 나오던 전세사기 느낌... 보증금 1억 5천이 위태롭습니다!',
+            choices: [
+              {
+                label: '⚖️ 즉시 임차권 등기명령 & 보증보험·소송 총력전',
+                tags: [`방어 ${pctTag(0.72 + luck)}%`, '멘탈 -10'],
+                run: () => {
+                  g.mental = clamp(g.mental - 10);
+                  if (rng() < 0.72 + luck) {
+                    addCash(g, 2000);
+                    return { ok: true, msg: '🛡️ 빠른 법적 조치로 전세금 전액 회수 + 지연이자 +2,000만 확보!' };
+                  }
+                  addDebt(g, 6000);
+                  return { ok: false, msg: '일부 선순위 채권에 밀려 빚 6,000만 원을 떠안았습니다...' };
+                }
+              },
+              {
+                label: '🏠 차라리 경매로 집을 직접 낙찰받아 버리기',
+                tags: [`성공 ${pctTag(0.50 + luck)}%`, '자가 취득 +3억'],
+                run: () => {
+                  if (rng() < 0.50 + luck) {
+                    addRe(g, 30000); addDebt(g, 10000); g.hasHouse = true;
+                    return { ok: true, jackpot: true, msg: '🏠 헐값 경매 낙찰 성공!! 시세 +3억 (대출 1억) 내 집 마련!' };
+                  }
+                  addCash(g, -4000); g.mental = clamp(g.mental - 12);
+                  return { ok: false, msg: '명도 갈등으로 시간·돈 -4,000만 원만 날렸습니다.' };
                 }
               }
             ]
@@ -1235,35 +1580,32 @@
             choices: [
               {
                 label: '🏠 결혼 + 풀영끌 서울 아파트 매수!',
-                tags: [`상승 ${Math.round(clamp((0.68 + luck) * 100, 35, 95))}%`, '대박 +5억'],
-                tone: 'primary',
+                tags: [`상승 ${pctTag(0.68 + luck)}%`, '부동산 +8억 (대출 3억)'],
                 run: () => {
                   g.married = true; g.hasHouse = true;
                   if (rng() < 0.68 + luck) {
-                    g.netWorth += 50000; g.mental = clamp(g.mental + 10);
-                    g.milestones.push('32세 서울 자가 5억 시세차익');
-                    return { ok: true, jackpot: true, msg: '🏠 부동산 불장 적중! 서울 자가 시세차익 +5억 원!' };
+                    addRe(g, 80000); addDebt(g, 30000); g.mental = clamp(g.mental + 10);
+                    g.milestones.push('32세 서울 자가 5억 순차익');
+                    return { ok: true, jackpot: true, msg: '🏠 부동산 불장 적중! 서울 자가 순가치 +5억 원 점프!' };
                   }
-                  g.netWorth -= 12000; g.mental = clamp(g.mental - 12);
-                  return { ok: false, msg: '고금리 영끌의 늪... 이자 폭탄으로 -1억 2,000만 원 출혈.' };
+                  addRe(g, 35000); addDebt(g, 45000); g.mental = clamp(g.mental - 12);
+                  return { ok: false, msg: '고금리 영끌의 늪... 집값 하락과 이자 폭탄으로 순자산 -1억 출혈.' };
                 }
               },
               {
                 label: '😎 화려한 비혼 싱글 + 자산 복리 올인',
                 tags: ['확정 +1.8억', '멘탈 +10', '건강 +6'],
-                tone: 'success',
                 run: () => {
-                  g.married = false; g.netWorth += 18000; g.mental = clamp(g.mental + 10); g.health = clamp(g.health + 6);
+                  g.married = false; addStock(g, 18000); g.mental = clamp(g.mental + 10); g.health = clamp(g.health + 6);
                   return { ok: true, msg: '자유로운 싱글 라이프! 양육비 없이 종잣돈 +1억 8,000만 원 확보.' };
                 }
               },
               {
                 label: '💍 상위 1% 자산가 소개팅 (매력·역량 승부)',
-                tags: [`성사 ${clamp(Math.round(g.power * 0.6 + luck * 100), 15, 85)}%`, '성공 시 +10억'],
-                tone: 'warning',
+                tags: [`성사 ${pctTag((g.power * 0.6 + luck * 100) / 100)}%`, '성공 시 +10억'],
                 run: () => {
                   if (rInt(1, 100) <= clamp(Math.round(g.power * 0.6 + luck * 100), 15, 85)) {
-                    g.married = true; g.hasHouse = true; g.netWorth += 100000; g.mental = clamp(g.mental + 14);
+                    g.married = true; g.hasHouse = true; addRe(g, 70000); addCash(g, 30000); g.mental = clamp(g.mental + 14);
                     g.milestones.push('32세 청담동 자산가와 결혼');
                     return { ok: true, jackpot: true, msg: '💍 청담동 신혼집 직행!! 가문 합병으로 순자산 +10억!' };
                   }
@@ -1272,50 +1614,106 @@
                 }
               }
             ]
+          },
+          {
+            age: 32, tag: '청약 당첨의 기적?',
+            title: '강남·서초 로또 청약 1순위 공고가 떴다!',
+            desc: '당첨만 되면 시세차익 8억! 하지만 경쟁률은 수백 대 1입니다.',
+            choices: [
+              {
+                label: '🎫 로또 청약 통장 과감하게 투척!',
+                tags: [`당첨 ${pctTag(0.32 + luck)}%`, '부동산 +8억'],
+                run: () => {
+                  if (rng() < 0.32 + luck) {
+                    g.hasHouse = true; addRe(g, 110000); addDebt(g, 30000);
+                    g.milestones.push('32세 강남 로또 청약 당첨');
+                    return { ok: true, jackpot: true, msg: '🎊 청약 당첨!! 계약과 동시에 순자산 +8억 원 확보!' };
+                  }
+                  g.mental = clamp(g.mental - 4);
+                  return { ok: false, msg: '역시나 예비 382번... 다음 기회를 노립니다.' };
+                }
+              },
+              {
+                label: '🏢 수도권 신축 급매물 실거주 안전 매수',
+                tags: ['부동산 +4억 (대출 1.5억)', '안정'],
+                run: () => {
+                  g.hasHouse = true; addRe(g, 40000); addDebt(g, 15000); g.mental = clamp(g.mental + 8);
+                  return { ok: true, msg: '내 집 마련 성공! 안정적인 주거 기반을 다졌습니다.' };
+                }
+              }
+            ]
           }
         ],
-        7: [ // 37세 커리어 피크
+        7: [ // 37세 커리어 피크 (State-branched!)
           {
             age: 37, tag: '커리어 퀀텀점프',
             title: g.hasStockOption ? '스타트업 IPO 상장 임박 vs 대기업 스카우트!' : '30대 후반, 인생 최대 커리어 승부수',
             desc: '실무 10년 차, 이제 월급쟁이를 넘을지 판을 키울지 결정할 때입니다.',
             choices: [
               {
-                label: '👑 내 AI 스타트업 창업 (CEO 도전)',
-                tags: [`성공 ${Math.round(clamp((0.46 + g.power * 0.003 + luck) * 100, 22, 92))}%`, '대박 +15억 & 연봉 3억'],
-                tone: 'warning',
+                label: '👑 내 AI·테크 스타트업 창업 (CEO 도전)',
+                tags: [`성공 ${pctTag(0.46 + g.power * 0.003 + luck)}%`, '대박 +15억 & 연봉 3억'],
                 run: () => {
                   if (rng() < 0.46 + g.power * 0.003 + luck) {
                     g.jobTier = 'ceo'; g.job = '유니콘 스타트업 CEO';
                     g.salary = 30000; g.peakSalary = Math.max(g.peakSalary, 30000);
-                    g.netWorth += 150000; g.health = clamp(g.health - 10);
+                    addStock(g, 150000); g.health = clamp(g.health - 10);
                     g.milestones.push('37세 유니콘 창업 대성공 (+15억)');
                     return { ok: true, jackpot: true, msg: '🦄 시리즈B 300억 투자 유치! 내 지분 가치 +15억 폭등!' };
                   }
-                  g.netWorth -= 18000; g.mental = clamp(g.mental - 14); g.health = clamp(g.health - 8);
+                  addDebt(g, 18000); g.mental = clamp(g.mental - 14); g.health = clamp(g.health - 8);
                   return { ok: false, msg: '런웨이 고갈로 눈물의 폐업... 빚 -1억 8,000만 원을 떠안았습니다.' };
                 }
               },
               {
                 label: '💼 연봉 50% 점프 이직 & 임원 트랙',
                 tags: ['연봉 +50% 확정', '건강 -10'],
-                tone: 'primary',
                 run: () => {
                   g.salary = Math.round((g.salary || 5000) * 1.5) + 2500;
                   g.peakSalary = Math.max(g.peakSalary, g.salary);
                   g.job = g.jobTier === 'civil' ? '고위 공직자' : '대기업 핵심 임원';
-                  g.health = clamp(g.health - 10); g.netWorth += 12000;
-                  if (g.hasStockOption) { g.netWorth += 28000; g.hasStockOption = false; }
+                  g.health = clamp(g.health - 10); addCash(g, 12000);
+                  if (g.hasStockOption) { addStock(g, 28000); g.hasStockOption = false; }
                   return { ok: true, msg: `🚀 연봉 ${formatKRW(g.salary)} 돌파! 업계 핵심 리더로 자리 잡았습니다.` };
                 }
               },
               {
                 label: '🌿 워라밸 이직 & 건강 회복 집중',
-                tags: ['건강 +16', '멘탈 +14', '연봉 유지'],
-                tone: 'success',
+                tags: ['건강 +16', '멘탈 +14', '현금 +5,000만'],
                 run: () => {
-                  g.health = clamp(g.health + 16); g.mental = clamp(g.mental + 14); g.netWorth += 5000;
+                  g.health = clamp(g.health + 16); g.mental = clamp(g.mental + 14); addCash(g, 5000);
                   return { ok: true, msg: '야근 없는 천국 회사로 이직! 수명과 행복이 늘어났습니다.' };
+                }
+              }
+            ]
+          },
+          {
+            age: 37, tag: '직장인 딜레마',
+            title: '팀장 승진과 동시에 본사 대표가 "사표 내고 같이 창업하자"고 꼬신다!',
+            desc: '안정적인 대기업 과·차장 자리냐, 위험한 동업 창업이냐의 기로입니다.',
+            choices: [
+              {
+                label: '🤝 대표와 공동창업 지분 20% 배팅!',
+                tags: [`성공 ${pctTag(0.52 + luck)}%`, '지분 +12억'],
+                run: () => {
+                  if (rng() < 0.52 + luck) {
+                    g.jobTier = 'ceo'; g.job = '공동창업자 CTO/COO'; g.salary = Math.max(g.salary, 22000);
+                    g.peakSalary = Math.max(g.peakSalary, g.salary);
+                    addStock(g, 120000); g.milestones.push('37세 공동창업 대박 (+12억)');
+                    return { ok: true, jackpot: true, msg: '🔥 M&A 인수 대성공! 내 지분 엑시트 +12억!' };
+                  }
+                  addCash(g, -6000); g.mental = clamp(g.mental - 12);
+                  return { ok: false, msg: '동업자 간 갈등으로 퇴사... 퇴직금만 까먹었습니다 (-6,000만).' };
+                }
+              },
+              {
+                label: '👔 정중히 거절하고 사내 정치로 임원 고속 승진',
+                tags: ['연봉 +40%', '현금 +1억'],
+                run: () => {
+                  g.salary = Math.round((g.salary || 5000) * 1.4) + 1500;
+                  g.peakSalary = Math.max(g.peakSalary, g.salary);
+                  addCash(g, 10000); g.health = clamp(g.health - 6);
+                  return { ok: true, msg: '결국 회사의 신임을 얻어 초고속 승진했습니다!' };
                 }
               }
             ]
@@ -1330,33 +1728,77 @@
               {
                 label: '🏥 단칼에 거절하고 VIP 정밀건강검진',
                 tags: ['건강 +18', '멘탈 +10', '-1,200만'],
-                tone: 'success',
                 run: () => {
-                  g.netWorth -= 1200; g.health = clamp(g.health + 18); g.mental = clamp(g.mental + 10);
+                  addCash(g, -1200); g.health = clamp(g.health + 18); g.mental = clamp(g.mental + 10);
                   return { ok: true, msg: '초기 질환을 완벽히 잡아냈습니다! 동창의 투자건은 사기였다네요. 휴!' };
                 }
               },
               {
                 label: '🎲 야수의 심장! 비상장 프리IPO 3억 베팅',
-                tags: [`성공 ${Math.round(clamp((0.40 + luck) * 100, 18, 88))}%`, '대박 +14억 or 사기'],
-                tone: 'warning',
+                tags: [`성공 ${pctTag(0.40 + luck)}%`, '대박 +14억 or 사기'],
                 run: () => {
                   if (rng() < 0.40 + luck) {
-                    g.netWorth += 140000;
-                    g.milestones.push('43세 프리IPO 대박 (+14억)');
-                    return { ok: true, jackpot: true, msg: '⚡ 코스닥 따따상 상장!! 단번에 +14억 원 현금화!' };
+                    const gain = Math.round(140000 * stockMult);
+                    addStock(g, gain);
+                    g.milestones.push(`43세 프리IPO 대박 (+${formatKRW(gain)})`);
+                    return { ok: true, jackpot: true, msg: `⚡ 코스닥 따따상 상장!! 단번에 +${formatKRW(gain)} 현금화!` };
                   }
-                  g.netWorth -= 30000; g.mental = clamp(g.mental - 18);
+                  addCash(g, -30000); g.mental = clamp(g.mental - 18);
                   return { ok: false, msg: '🐍 기획 사기였습니다... 동창은 잠적하고 -3억 증발!' };
                 }
               },
               {
                 label: '💪 일에 미쳐 성과급 싹쓸이',
-                tags: ['자산 +2.2억', '건강 -18', '멘탈 -8'],
-                tone: 'primary',
+                tags: ['현금 +2.2억', '건강 -18', '멘탈 -8'],
                 run: () => {
-                  g.netWorth += 22000; g.health = clamp(g.health - 18); g.mental = clamp(g.mental - 8);
+                  addCash(g, 22000); g.health = clamp(g.health - 18); g.mental = clamp(g.mental - 8);
                   return { ok: true, msg: '몸을 갈아 넣어 초대형 성과급 +2억 2,000만 원을 챙겼습니다.' };
+                }
+              }
+            ]
+          },
+          g.married ? {
+            age: 43, tag: '40대 학부모',
+            title: '자녀 교육 대전! 대치동 의대반 vs 해외 조기유학',
+            desc: '아이의 재능을 믿고 과감히 투자할지, 노후 자금을 지킬지 결정해야 합니다.',
+            choices: [
+              {
+                label: '📚 대치동 1타 풀코스 & 의대 입시 올인',
+                tags: ['현금 -1.5억', '멘탈 +12', '자녀 효도 보너스'],
+                run: () => {
+                  addCash(g, -15000); g.mental = clamp(g.mental + 12); g.power = clamp(g.power + 6);
+                  g.milestones.push('43세 자녀 의대반 서포트');
+                  return { ok: true, msg: '엄청난 학원비가 들었지만 아이가 의대 모의고사 전국 1%를 찍었습니다!' };
+                }
+              },
+              {
+                label: '📈 교육비는 적당히, 남은 돈으로 가족 ETF 적립',
+                tags: ['주식 +2억', '멘탈 +6'],
+                run: () => {
+                  addStock(g, 20000); g.mental = clamp(g.mental + 6);
+                  return { ok: true, msg: '아이 명의 주식 계좌에 +2억 원을 불려주었습니다!' };
+                }
+              }
+            ]
+          } : {
+            age: 43, tag: '골드 싱글 라이프',
+            title: '40대 화려한 싱글! 한강뷰 하이엔드 오피스텔 입성?',
+            desc: '나를 위한 플렉스를 할지, 은퇴 자산을 2배로 불릴지 고민됩니다.',
+            choices: [
+              {
+                label: '🏙️ 한강뷰 럭셔리 라이프 & VIP 운동 플렉스',
+                tags: ['건강 +16', '멘탈 +18', '현금 -8,000만'],
+                run: () => {
+                  addCash(g, -8000); g.health = clamp(g.health + 16); g.mental = clamp(g.mental + 18);
+                  return { ok: true, msg: '완벽한 워라밸과 전성기 체력을 유지하고 있습니다!' };
+                }
+              },
+              {
+                label: '💰 짠테크 극대화 + 배당/리츠 집중 투자',
+                tags: ['주식 +2.8억', '건강 -4'],
+                run: () => {
+                  addStock(g, 28000); g.health = clamp(g.health - 4);
+                  return { ok: true, msg: '조용히 자산 2억 8,000만 원을 추가 적립했습니다.' };
                 }
               }
             ]
@@ -1365,40 +1807,65 @@
         9: [ // 50세 자산 증식 골든타임
           {
             age: 50, tag: '50대 골든타임',
-            title: '강남 재건축 급매 vs 꼬마빌딩 건물주!',
+            title: '강남 재건축 급매 vs 성수동 꼬마빌딩 건물주!',
             desc: '인생에서 가장 큰 부동산·자산 승부처가 눈앞에 나타났습니다.',
             choices: [
               {
                 label: '🏗️ 강남 재건축 구축 아파트 승부수',
-                tags: [`통과 ${Math.round(clamp((0.60 + luck) * 100, 30, 94))}%`, '대박 +18억'],
-                tone: 'primary',
+                tags: [`통과 ${pctTag(0.60 + luck)}%`, '부동산 +18억'],
                 run: () => {
                   if (rng() < 0.60 + luck) {
-                    g.hasHouse = true; g.netWorth += 180000;
+                    g.hasHouse = true; addRe(g, 180000);
                     g.milestones.push('50세 재건축 로또 (+18억)');
-                    return { ok: true, jackpot: true, msg: '🏢 재건축 안전진단 최종 통과! 자산 +18억 원 퀀텀점프!' };
+                    return { ok: true, jackpot: true, msg: '🏢 재건축 안전진단 최종 통과! 부동산 +18억 원 퀀텀점프!' };
                   }
-                  g.netWorth -= 15000; g.mental = clamp(g.mental - 10);
-                  return { ok: false, msg: '조합 내분으로 사업이 10년 표류... 분담금 -1억 5,000만 손실.' };
+                  addDebt(g, 15000); g.mental = clamp(g.mental - 10);
+                  return { ok: false, msg: '조합 내분으로 사업이 표류... 추가 분담금 빚 1억 5,000만 발생.' };
                 }
               },
               {
                 label: '🧱 성수동 꼬마빌딩 매입 (월세 연금)',
-                tags: ['자산 +6억', '연봉 +6,000만'],
-                tone: 'success',
+                tags: ['부동산 +8억 (대출 2억)', '연봉 +6,000만'],
                 run: () => {
-                  g.netWorth += 60000; g.salary += 6000; g.peakSalary = Math.max(g.peakSalary, g.salary);
+                  addRe(g, 80000); addDebt(g, 20000); g.salary += 6000; g.peakSalary = Math.max(g.peakSalary, g.salary);
                   g.job = '조물주 위 건물주'; g.mental = clamp(g.mental + 12);
                   return { ok: true, msg: '☕ 성수동 핫플 건물주 등극! 매달 월세가 따박따박 들어옵니다.' };
                 }
               },
               {
                 label: '🌍 미국 국채·배당 ETF 방어 포트폴리오',
-                tags: ['자산 +3.5억', '건강 +8', '멘탈 +10'],
-                tone: 'success',
+                tags: ['주식 +3.5억', '건강 +8', '멘탈 +10'],
                 run: () => {
-                  g.netWorth += 35000; g.health = clamp(g.health + 8); g.mental = clamp(g.mental + 10);
+                  addStock(g, 35000); g.health = clamp(g.health + 8); g.mental = clamp(g.mental + 10);
                   return { ok: true, msg: '흔들림 없는 달러 배당 파이프라인 구축 완료 (+3.5억)!' };
+                }
+              }
+            ]
+          },
+          {
+            age: 50, tag: '글로벌 베팅',
+            title: '50세, 지인이 권하는 미국 AI/바이오 펀드 vs 국내 빚 청산',
+            desc: '현재 보유 대출을 정리할지, 마지막 레버리지를 땡길지 결정하세요.',
+            choices: [
+              {
+                label: '⚡ 레버리지 풀매수! 미국 AI·바이오 대장주 올인',
+                tags: [`대박 ${pctTag(0.50 + luck)}%`, '+12억 or -4억'],
+                run: () => {
+                  if (rng() < 0.50 + luck) {
+                    const gain = Math.round(120000 * stockMult);
+                    addStock(g, gain);
+                    return { ok: true, jackpot: true, msg: `🚀 나스닥 대폭등! 투자 자산 +${formatKRW(gain)}!'` };
+                  }
+                  addStock(g, -40000); g.mental = clamp(g.mental - 12);
+                  return { ok: false, msg: '임상 실패로 폭락... -4억 손실을 봤습니다.' };
+                }
+              },
+              {
+                label: '💳 보유 대출 전액 상환 & 무차입 경영 선언',
+                tags: ['대출 0원 초기화', '멘탈 +15', '현금 +2억'],
+                run: () => {
+                  g.debt = 0; addCash(g, 20000); g.mental = clamp(g.mental + 15);
+                  return { ok: true, msg: '빚 0원 달성! 마음 편한 50대 황금기를 맞았습니다.' };
                 }
               }
             ]
@@ -1413,34 +1880,58 @@
               {
                 label: '🏝️ 조기은퇴 FIRE 선언! 제주·해외 한달살기',
                 tags: ['멘탈 +20', '건강 +14', '파이어 칭호 조건'],
-                tone: 'success',
                 run: () => {
                   g.isFire = true; g.job = '자유로운 파이어족'; g.salary = Math.round(g.salary * 0.4);
-                  g.mental = clamp(g.mental + 20); g.health = clamp(g.health + 14); g.netWorth += 15000;
+                  g.mental = clamp(g.mental + 20); g.health = clamp(g.health + 14); addCash(g, 15000);
                   g.milestones.push('58세 조기은퇴 FIRE 달성');
                   return { ok: true, msg: '🌅 출근 알람 삭제! 진정한 경제적 자유와 행복을 만끽합니다.' };
                 }
               },
               {
                 label: '🍗 퇴직금 올인! 프리미엄 치킨 프랜차이즈 창업',
-                tags: [`대박 ${Math.round(clamp((0.38 + luck) * 100, 15, 85))}%`, '+8억 or -3억'],
-                tone: 'warning',
+                tags: [`대박 ${pctTag(0.38 + luck)}%`, '+8억 or -3억'],
                 run: () => {
                   if (rng() < 0.38 + luck) {
-                    g.netWorth += 80000; g.job = '치킨집 대박 사장님';
+                    addCash(g, 80000); g.job = '치킨집 대박 사장님';
                     return { ok: true, jackpot: true, msg: '🍗 전국 50호점 프랜차이즈 대박!! 순자산 +8억!' };
                   }
-                  g.netWorth -= 30000; g.health = clamp(g.health - 14); g.mental = clamp(g.mental - 14);
+                  addCash(g, -30000); g.health = clamp(g.health - 14); g.mental = clamp(g.mental - 14);
                   return { ok: false, msg: '배달 수수료와 인건비의 벽... 퇴직금 -3억이 녹아버렸습니다.' };
                 }
               },
               {
                 label: '🎓 업계 고문·자문역으로 현역 연장',
-                tags: ['자산 +3억', '건강 -6'],
-                tone: 'primary',
+                tags: ['현금 +3억', '건강 -6'],
                 run: () => {
-                  g.netWorth += 30000; g.health = clamp(g.health - 6);
+                  addCash(g, 30000); g.health = clamp(g.health - 6);
                   return { ok: true, msg: '노련한 경력으로 현역 연장 성공! 퇴직금+자문료 +3억.' };
+                }
+              }
+            ]
+          },
+          {
+            age: 58, tag: '돌발 찬스',
+            title: '노후 대비 연금 수령 방식 vs 엔젤 투자 제안!',
+            desc: '목돈으로 받아서 한 방을 노릴지, 평생 월급처럼 받을지 선택하세요.',
+            choices: [
+              {
+                label: '🦄 후배 AI 스타트업에 퇴직금 2억 엔젤투자',
+                tags: [`대박 ${pctTag(0.42 + luck)}%`, '+10억 or -2억'],
+                run: () => {
+                  if (rng() < 0.42 + luck) {
+                    addStock(g, 100000);
+                    return { ok: true, jackpot: true, msg: '🦄 후배 회사가 나스닥 상장! +10억 엔젤 잭팟!!' };
+                  }
+                  addCash(g, -20000); g.mental = clamp(g.mental - 10);
+                  return { ok: false, msg: '후배가 폐업 소식을 전했습니다... -2억 손실.' };
+                }
+              },
+              {
+                label: '🏦 국민연금+퇴직연금 종신형 안전 수령',
+                tags: ['현금 +2.5억', '건강 +8', '멘탈 +12'],
+                run: () => {
+                  addCash(g, 25000); g.health = clamp(g.health + 8); g.mental = clamp(g.mental + 12);
+                  return { ok: true, msg: '죽을 때까지 마르지 않는 연금 파이프를 완성했습니다!' };
                 }
               }
             ]
@@ -1454,11 +1945,10 @@
             choices: [
               {
                 label: '📱 시니어 유튜브 "인생 팩폭 숏츠" 대박 도전',
-                tags: [`떡상 ${Math.round(clamp((0.55 + luck) * 100, 25, 92))}%`, '+6억 & 멘탈 +15'],
-                tone: 'warning',
+                tags: [`떡상 ${pctTag(0.55 + luck)}%`, '+6억 & 멘탈 +15'],
                 run: () => {
                   if (rng() < 0.55 + luck) {
-                    g.netWorth += 60000; g.mental = clamp(g.mental + 15);
+                    addCash(g, 60000); g.mental = clamp(g.mental + 15);
                     return { ok: true, jackpot: true, msg: '🔥 구독자 200만 실버 스타 등극! 광고·출판 수익 +6억!' };
                   }
                   g.mental = clamp(g.mental + 6);
@@ -1467,25 +1957,47 @@
               },
               {
                 label: '🗺️ 숨겨진 조상 땅 찾기 & 토지 보상 소송',
-                tags: [`승소 ${Math.round(clamp((0.48 + luck) * 100, 20, 90))}%`, '대박 +12억'],
-                tone: 'primary',
+                tags: [`승소 ${pctTag(0.48 + luck)}%`, '부동산 +12억'],
                 run: () => {
                   if (rng() < 0.48 + luck) {
-                    g.netWorth += 120000;
+                    addRe(g, 120000);
                     g.milestones.push('68세 조상 땅 보상 (+12억)');
                     return { ok: true, jackpot: true, msg: '📜 신도시 개발 구역 조상 임야 발견!! 보상금 +12억!' };
                   }
-                  g.netWorth -= 3000;
+                  addCash(g, -3000);
                   return { ok: false, msg: '소송비 3,000만 원만 날렸습니다...' };
                 }
               },
               {
                 label: '🧘 매일 등산·수영·크루즈 여행으로 무병장수',
                 tags: ['건강 +20', '멘탈 +18'],
-                tone: 'success',
                 run: () => {
                   g.health = clamp(g.health + 20); g.mental = clamp(g.mental + 18);
                   return { ok: true, msg: '병원 한 번 안 가는 청춘 체력! 완벽한 황혼입니다.' };
+                }
+              }
+            ]
+          },
+          {
+            age: 68, tag: '노후 건강 & 자산',
+            title: '가족들과 세계 일주 크루즈 vs 자산 승계 절세 설계',
+            desc: '인생의 황혼기, 무엇에 집중하시겠습니까?',
+            choices: [
+              {
+                label: '🛳️ 온 가족 세계 일주 & 인생 자서전 출간',
+                tags: ['건강 +15', '멘탈 +22', '현금 -5,000만'],
+                run: () => {
+                  addCash(g, -5000); g.health = clamp(g.health + 15); g.mental = clamp(g.mental + 22);
+                  return { ok: true, msg: '돈으로 살 수 없는 가족의 웃음과 건강을 얻었습니다!' };
+                }
+              },
+              {
+                label: '🏛️ 세무사와 완벽한 가문 자산 증여·절세 플랜',
+                tags: ['순자산 +15% 보전', '현금 +3억'],
+                run: () => {
+                  addCash(g, 30000);
+                  if (g.realEstate > 0) addRe(g, Math.round(g.realEstate * 0.15));
+                  return { ok: true, msg: '세금 폭탄을 완벽히 방어하고 가문 자산을 지켜냈습니다!' };
                 }
               }
             ]
@@ -1499,22 +2011,23 @@
             choices: [
               {
                 label: '🏛️ 내 이름을 딴 장학재단 설립 (명예 엔딩)',
-                tags: ['멘탈 MAX', '환생 다이아 +100 보너스'],
-                tone: 'success',
+                tags: ['멘탈 MAX', '환생 다이아 +120 보너스'],
                 run: () => {
-                  g.mental = 100; g.bonusDiamonds = (g.bonusDiamonds || 0) + 100;
+                  g.mental = 100; g.bonusDiamonds = (g.bonusDiamonds || 0) + 120;
                   g.milestones.push('78세 장학재단 설립으로 존경받음');
-                  return { ok: true, jackpot: true, msg: '✨ 수많은 후배들의 찬사 속에 전설로 기록되었습니다! (+100 💎)' };
+                  return { ok: true, jackpot: true, msg: '✨ 수많은 후배들의 찬사 속에 전설로 기록되었습니다! (+120 💎)' };
                 }
               },
               {
                 label: '💎 끝까지 복리 굴려 가문 자산 극대화!',
-                tags: ['자산 +25% 펌핑', '랭킹 최종 스퍼트'],
-                tone: 'primary',
+                tags: ['자산 +28% 펌핑', '랭킹 최종 스퍼트'],
                 run: () => {
-                  if (g.netWorth > 0) g.netWorth = Math.round(g.netWorth * 1.25);
-                  else g.netWorth += 10000;
-                  return { ok: true, msg: '📈 마지막까지 놓지 않은 투자의 감각! 순자산이 25% 급등했습니다!' };
+                  if (g.netWorth > 0) {
+                    addCash(g, Math.round(g.cash * 0.28));
+                    addRe(g, Math.round(g.realEstate * 0.28));
+                    addStock(g, Math.round(g.stocks * 0.28));
+                  } else addCash(g, 10000);
+                  return { ok: true, msg: '📈 마지막까지 놓지 않은 투자의 감각! 순자산이 28% 급등했습니다!' };
                 }
               }
             ]
@@ -1527,9 +2040,13 @@
     }
 
     /* =====================================================================
-     * 6. PERSISTENT META & MONETIZATION TELEMETRY
+     * 6. PERSISTENT META, DAILY MISSIONS & LIVE RANKING ENGINE
      * ===================================================================== */
     const STORAGE_KEY = 'kr_nspoon_v2_meta';
+    const BOARD_ENDPOINT = (location.hostname === 'ksnackgames.com' || location.hostname === 'www.ksnackgames.com')
+      ? '/api/snack-board'
+      : 'https://ksnackgames.com/api/snack-board';
+
     let meta = {
       diamonds: 1000,
       pity: 0,
@@ -1539,16 +2056,146 @@
       bestWorth: 0,
       bestRank: 99.9,
       dailyBest: {},
+      myRuns: [],
+      dailyMissionsClaimed: {},
+      playerId: 'life_' + Math.random().toString(36).slice(2, 10),
       hasPass: false,
       boughtStarter: false,
       unlockedImf: false,
       telemetry: { ads: 0, iapKrw: 0, cpaClicks: 0 }
     };
 
+    const SEED_RIVALS = [
+      { nickname: '압구정재건축왕', emoji: '💎', title: '대한민국 0.01% 전설', score: 850000, isSeed: true },
+      { nickname: '사토시김', emoji: '🥇', title: '코인 10배 신화', score: 620000, isSeed: true },
+      { nickname: '판교유니콘', emoji: '🚀', title: '유니콘 창업주', score: 480000, isSeed: true },
+      { nickname: '성수꼬마빌딩', emoji: '🏢', title: '다주택 건물주', score: 340000, isSeed: true },
+      { nickname: '흙수저역전신화', emoji: '🥔', title: '전설의 슈퍼리치', score: 265000, isSeed: true },
+      { nickname: '여의도퀀트', emoji: '📊', title: '초부유층', score: 195000, isSeed: true },
+      { nickname: '청담동신혼', emoji: '💍', title: '서울 자가 승리자', score: 145000, isSeed: true },
+      { nickname: '파이어족박대리', emoji: '🏝️', title: '조기은퇴 교과서', score: 112000, isSeed: true },
+      { nickname: '칼퇴주무관', emoji: '🏛️', title: '철밥통 공직자', score: 78000, isSeed: true },
+      { nickname: '갓생직장인', emoji: '☕', title: '중산층 생존자', score: 45000, isSeed: true }
+    ];
+    let cachedBoardRankers = [];
+
+    function getMergedLeaderboard() {
+      const map = new Map();
+      [...SEED_RIVALS, ...cachedBoardRankers].forEach(r => {
+        const key = (r.playerId || r.nickname) + '_' + Math.round(r.score || 0);
+        if (!map.has(key)) map.set(key, r);
+      });
+      if (meta.myRuns && meta.myRuns.length) {
+        meta.myRuns.slice(0, 5).forEach(r => {
+          map.set('me_' + r.at, {
+            nickname: r.name,
+            emoji: r.spoonIcon,
+            title: r.titleShort || r.tier + '등급',
+            score: r.netWorth,
+            isMe: true,
+            at: r.at
+          });
+        });
+      }
+      return Array.from(map.values())
+        .sort((a, b) => (b.score || 0) - (a.score || 0))
+        .slice(0, 30);
+    }
+
+    async function fetchLeaderboard() {
+      try {
+        const res = await fetch(BOARD_ENDPOINT + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = (data && data.gameRankers && Array.isArray(data.gameRankers['korea-life-sim']))
+          ? data.gameRankers['korea-life-sim'] : [];
+        cachedBoardRankers = list.map(r => ({
+          playerId: r.playerId,
+          nickname: r.nickname,
+          emoji: r.emoji || '🏆',
+          title: r.title || '랭커',
+          score: Number(r.score || 0),
+          isLive: true
+        }));
+        renderStartTop3();
+      } catch (e) {}
+    }
+
+    async function submitScoreToBoard(g, titleObj) {
+      if (!g || g.netWorth <= 0) return;
+      const scoreVal = Math.min(100000000, Math.max(1, Math.round(g.netWorth)));
+      try {
+        await fetch(BOARD_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            playerId: meta.playerId,
+            nickname: g.name,
+            level: Math.min(99, Math.max(1, Math.floor(scoreVal / 50000) + 1)),
+            title: titleObj.title.slice(0, 16),
+            emoji: g.spoon.icon,
+            gameId: 'korea-life-sim',
+            gameTitle: '대한민국 N수저 생존기',
+            eventType: 'highscore',
+            score: scoreVal,
+            gameScore: scoreVal,
+            text: `${g.spoon.icon} ${g.spoon.name}로 ${formatKRW(g.netWorth)} (${titleObj.tier}등급) 달성!`
+          })
+        });
+        fetchLeaderboard();
+      } catch (e) {}
+    }
+
+    const DAILY_MISSIONS = [
+      { id: 'm_10eok', label: '순자산 10억 원 이상 완주하기', reward: 100, check: (g) => g.netWorth >= 100000 },
+      { id: 'm_combo3', label: '한 생애에 3콤보 이상 달성하기', reward: 80, check: (g) => (g.maxCombo || 0) >= 3 },
+      { id: 'm_underdog', label: '동/흙수저로 5억 이상 달성하기', reward: 140, check: (g) => (g.spoon.id === 'dirt' || g.spoon.id === 'bronze') && g.netWorth >= 50000 }
+    ];
+
+    function renderStartTop3() {
+      const box = document.getElementById('startTop3List');
+      if (!box) return;
+      const top3 = getMergedLeaderboard().slice(0, 3);
+      const medals = ['🥇', '🥈', '🥉'];
+      box.innerHTML = top3.map((r, i) => `
+        <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl ${r.isMe ? 'bg-[var(--primary)]/15 border border-[var(--primary)]/40' : 'bg-[var(--background)] border border-[var(--border)]'}">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="font-black">${medals[i]}</span>
+            <span>${r.emoji || '👤'}</span>
+            <span class="font-extrabold truncate text-[var(--foreground)]">${r.nickname}</span>
+            ${r.isLive ? '<span class="px-1 py-0.5 rounded text-[9px] font-black bg-[var(--success)]/15 text-[var(--success)]">LIVE</span>' : ''}
+            ${r.isMe ? '<span class="px-1 py-0.5 rounded text-[9px] font-black bg-[var(--primary)] text-[var(--primary-foreground)]">ME</span>' : ''}
+          </div>
+          <span class="font-black text-[var(--success)] tabular-nums shrink-0">${formatKRW(r.score)}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderStartMissions() {
+      const box = document.getElementById('startMissionList');
+      const cnt = document.getElementById('missionDoneCount');
+      if (!box) return;
+      const todayKey = getTodaySeedStr();
+      const claimed = meta.dailyMissionsClaimed[todayKey] || [];
+      if (cnt) cnt.textContent = `${claimed.length}/${DAILY_MISSIONS.length} 완료`;
+      box.innerHTML = DAILY_MISSIONS.map(m => {
+        const ok = claimed.includes(m.id);
+        return `
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--background)] border ${ok ? 'border-[var(--success)]/40 opacity-75' : 'border-[var(--border)]'}">
+            <span class="font-bold ${ok ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${ok ? '✅' : '⬜'} ${m.label}</span>
+            <span class="font-black text-[var(--warning)] shrink-0">+${m.reward} 💎</span>
+          </div>
+        `;
+      }).join('');
+    }
+
     function loadMeta() {
       try {
         const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
         if (s) meta = { ...meta, ...s, telemetry: { ...meta.telemetry, ...(s.telemetry || {}) } };
+        if (!meta.playerId) meta.playerId = 'life_' + Math.random().toString(36).slice(2, 10);
+        if (!Array.isArray(meta.myRuns)) meta.myRuns = [];
+        if (!meta.dailyMissionsClaimed) meta.dailyMissionsClaimed = {};
       } catch (e) {}
     }
 
@@ -1568,6 +2215,8 @@
 
       document.getElementById('passBadge').classList.toggle('hidden', !meta.hasPass);
       renderStartRelics();
+      renderStartTop3();
+      renderStartMissions();
     }
 
     /* =====================================================================
@@ -1632,12 +2281,13 @@
     window.selectMode = function(mode) {
       SFX.click();
       selectedMode = mode;
-      ['standard', 'daily', 'imf'].forEach(m => {
+      ['standard', 'daily', 'imf', 'chaos'].forEach(m => {
         const el = document.getElementById('mode' + m[0].toUpperCase() + m.slice(1));
+        if (!el) return;
         if (m === mode) {
-          el.className = 'py-2 px-2 rounded-xl text-xs font-extrabold cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]';
+          el.className = 'py-2 px-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]';
         } else {
-          el.className = 'py-2 px-2 rounded-xl text-xs font-extrabold cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+          el.className = 'py-2 px-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
         }
       });
 
@@ -1651,11 +2301,15 @@
       } else if (mode === 'imf') {
         badge.textContent = '🔥 하드코어 · 다이아 보상 1.8배';
         head.innerHTML = '1997 IMF 외환위기,<br/>살아남아 재벌이 되세요!';
-        sub.textContent = '높은 비용과 좁은 취업문! 하지만 위기를 버티면 엄청난 환생 다이아를 얻습니다.';
+        sub.textContent = 'PC통신·금모으기·닷컴버블! 높은 비용과 좁은 취업문을 뚫으면 막대한 보상을 얻습니다.';
+      } else if (mode === 'chaos') {
+        badge.textContent = '⚡ 2026 AI 광풍 · 다이아 보상 2.0배';
+        head.innerHTML = 'AI·코인 슈퍼사이클,<br/>하이리스크 대역전극!';
+        sub.textContent = '변동성 극대화! 거시경제 흐름을 읽고 100억 클럽 & 랭킹 1위에 도전하세요.';
       } else {
-        badge.textContent = '12라운드 · 1분 완주';
+        badge.textContent = '12라운드 · 거시경제 & 포트폴리오';
         head.innerHTML = '버튼 한 번으로 이번 생의<br/>수저 계급을 뽑으세요';
-        sub.textContent = '의미 없는 연타 없이 0세부터 80세까지 핵심 선택만 12번! 상위 1%에 도전하세요.';
+        sub.textContent = '매 턴 바뀌는 경제 속보와 40+ 분기 이벤트! 0세부터 78세까지 상위 1%에 도전하세요.';
       }
       resetBirthSlotUI();
     };
@@ -1774,13 +2428,15 @@
       const name = customName || NAMES[rInt(0, NAMES.length - 1)];
 
       // Relic bonuses scaled by level
-      const mods = { money: 0, power: 0, health: 0, mental: 0, invest: 0, luck: 0, roundCash: 0, healthRegen: 0, mentalRegen: 0 };
+      const mods = { money: 0, re: 0, reGrowth: 0, power: 0, health: 0, mental: 0, invest: 0, luck: 0, roundCash: 0, healthRegen: 0, mentalRegen: 0 };
       meta.equipped.forEach(id => {
         const r = RELICS.find(x => x.id === id);
         if (!r) return;
         const mult = 1 + ((meta.ownedRelics[id] || 1) - 1) * 0.25;
         const e = r.eff;
         if (e.money) mods.money += Math.round(e.money * mult);
+        if (e.re) mods.re += Math.round(e.re * mult);
+        if (e.reGrowth) mods.reGrowth += e.reGrowth * mult;
         if (e.power) mods.power += Math.round(e.power * mult);
         if (e.health) mods.health += Math.round(e.health * mult);
         if (e.mental) mods.mental += Math.round(e.mental * mult);
@@ -1791,12 +2447,18 @@
         if (e.mentalRegen) mods.mentalRegen += Math.round(e.mentalRegen * mult);
       });
 
-      const initWorth = spoon.init() + mods.money;
+      const spoonRaw = spoon.init();
+      const initCash = (spoonRaw > 0 ? spoonRaw : 0) + mods.money;
+      const initDebt = spoonRaw < 0 ? Math.abs(spoonRaw) : 0;
+      const initRe = (spoon.id === 'diamond' ? 80000 : 0) + mods.re;
+      const initWorth = initCash + initRe - initDebt;
+
       game = {
         name, mode: selectedMode, seedStr,
-        birthYear: selectedMode === 'imf' ? 1978 : 2002,
+        birthYear: selectedMode === 'imf' ? 1978 : selectedMode === 'chaos' ? 2004 : 2002,
         round: 1, age: 8,
         spoon, region, dna, mods,
+        cash: initCash, realEstate: initRe, stocks: 0, debt: initDebt,
         netWorth: initWorth,
         history: [initWorth],
         salary: 0, peakSalary: 0,
@@ -1804,9 +2466,10 @@
         mental: clamp(74 + dna.mental + mods.mental),
         power: clamp(46 + spoon.power + region.power + dna.power + mods.power),
         edu: '재학 중', job: '초등학생', jobTier: 'none',
-        married: false, hasHouse: spoon.id === 'diamond',
+        married: false, hasHouse: spoon.id === 'diamond' || initRe > 0,
         hasStockOption: false, isFire: false,
-        combo: 0,
+        combo: 0, maxCombo: 0,
+        macro: MACRO_CYCLES[0],
         usedLotto: false, usedCoin: false, usedLuckRound: 0,
         wonLotto1st: false, wonCoin10x: false, ruinedByCoin: false,
         rescuedOnce: false, bonusDiamonds: 0,
@@ -1824,8 +2487,22 @@
     }
 
     function loadRound() {
+      // Roll macro economic regime each round
+      if (game.round === 1) {
+        game.macro = { id: 'stable', title: '🌱 유년기 · 경제 준비기', desc: '기초 스펙과 시드머니를 다지는 시기입니다.', stockMult: 1.0, reMult: 1.0, luckBonus: 0 };
+      } else {
+        const pool = game.mode === 'chaos'
+          ? [MACRO_CYCLES[0], MACRO_CYCLES[3], MACRO_CYCLES[1], MACRO_CYCLES[2]]
+          : MACRO_CYCLES;
+        game.macro = pool[rInt(0, pool.length - 1)];
+      }
       currentEvent = getRoundEvent(game.round, game);
       game.age = currentEvent.age;
+      // Sync student job labels cleanly
+      if (game.jobTier === 'none') {
+        if (game.age === 15) game.job = '중학생';
+        else if (game.age === 19) game.job = '고3 수험생';
+      }
       game.usedLotto = false;
       game.usedCoin = false;
       renderGame();
@@ -1841,7 +2518,7 @@
       const cb = document.getElementById('gComboBadge');
       if (game.combo >= 2) {
         cb.classList.remove('hidden');
-        cb.textContent = `🔥 ${game.combo}콤보`;
+        cb.textContent = game.combo >= 5 ? `🔥 ${game.combo}콤보 FEVER!` : `🔥 ${game.combo}콤보`;
       } else {
         cb.classList.add('hidden');
       }
@@ -1863,11 +2540,57 @@
       document.getElementById('gPowerVal').textContent = game.power;
       document.getElementById('gPowerBar').style.width = `${game.power}%`;
 
+      // Portfolio Chips
+      document.getElementById('gCashVal').textContent = formatKRW(game.cash);
+      document.getElementById('gReVal').textContent = formatKRW(game.realEstate);
+      document.getElementById('gStockVal').textContent = formatKRW(game.stocks);
+      document.getElementById('gDebtVal').textContent = game.debt > 0 ? `-${formatKRW(game.debt)}` : '0원';
+
+      // Next Rank Target Bar
+      const board = getMergedLeaderboard();
+      let rankPos = board.length + 1;
+      let targetRow = null;
+      for (let i = 0; i < board.length; i++) {
+        if (game.netWorth >= board[i].score) { rankPos = i + 1; break; }
+        targetRow = board[i];
+      }
+      const rtEl = document.getElementById('gRankTargetText');
+      if (rankPos === 1) {
+        rtEl.textContent = '👑 현재 실시간 랭킹 1위!';
+      } else if (targetRow) {
+        const diff = Math.max(100, targetRow.score - game.netWorth);
+        rtEl.textContent = `현재 ${rankPos}위권 · ${rankPos - 1}위까지 +${formatKRW(diff)}`;
+      } else {
+        rtEl.textContent = `TOP 30 진입까지 +${formatKRW(Math.max(100, (board[board.length - 1]?.score || 45000) - game.netWorth))}`;
+      }
+
+      // Macro News Banner
+      if (game.macro) {
+        document.getElementById('macroTitle').textContent = game.macro.title;
+        document.getElementById('macroDesc').textContent = game.macro.desc;
+      }
+
+      // Chronicle List
+      const chBox = document.getElementById('chronicleList');
+      const chCnt = document.getElementById('chronicleCount');
+      if (chBox && chCnt) {
+        chCnt.textContent = `${game.milestones.length}개 기록`;
+        chBox.innerHTML = game.milestones.slice().reverse().map(m => `<div class="px-2 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">• ${m}</div>`).join('');
+      }
+
       drawSparkline();
 
-      // Quick Chance Buttons
-      document.getElementById('btnQuickLotto').disabled = game.usedLotto || game.netWorth < 50;
-      document.getElementById('btnQuickCoin').disabled = game.usedCoin || game.netWorth < 200;
+      // Quick Chance Buttons (Age-scaled!)
+      const isMinor = game.round <= 2;
+      document.getElementById('quickLottoIcon').textContent = isMinor ? '🍬' : '🎱';
+      document.getElementById('quickLottoTitle').textContent = isMinor ? '문방구 뽑기' : '로또 6/45';
+      document.getElementById('quickLottoSub').textContent = isMinor ? '10만 → +300만' : '50만 → 20억';
+      document.getElementById('quickCoinIcon').textContent = isMinor ? '🏫' : '📈';
+      document.getElementById('quickCoinTitle').textContent = isMinor ? '매점 장사' : '코인 선물';
+      document.getElementById('quickCoinSub').textContent = isMinor ? '50만 → 최대 4x' : '0x ~ 10x';
+
+      document.getElementById('btnQuickLotto').disabled = game.usedLotto || game.cash < (isMinor ? 10 : 50);
+      document.getElementById('btnQuickCoin').disabled = game.usedCoin || game.cash < (isMinor ? 50 : 200);
       const luckReady = (game.round - game.usedLuckRound) >= 3 || game.usedLuckRound === 0;
       document.getElementById('btnQuickLuck').disabled = !luckReady;
       document.getElementById('quickLuckLabel').textContent = luckReady ? '무료 오픈' : `${3 - (game.round - game.usedLuckRound)}턴 뒤`;
@@ -1943,21 +2666,45 @@
       const prevWorth = game.netWorth;
 
       const res = choice.run();
+      game.milestones.push(`${game.age}세: ${choice.label.replace(/^[^\s]+\s/, '')} → ${res.ok ? '성공' : '아쉬움'}`);
 
       // Combo & Passive Inter-round Compounding (represents ~5 years passing)
       if (res.ok) game.combo += 1; else game.combo = 0;
-      const comboMult = game.combo >= 3 ? 1.35 : game.combo === 2 ? 1.15 : 1.0;
+      game.maxCombo = Math.max(game.maxCombo || 0, game.combo);
+      const comboMult = game.combo >= 5 ? 1.60 : game.combo >= 3 ? 1.35 : game.combo === 2 ? 1.15 : 1.0;
 
       if (game.salary > 0 && game.round >= 4 && game.round <= 10) {
-        const saved = Math.round((game.salary * 3.2 - 3800 * game.region.cost) * comboMult);
-        game.netWorth += Math.max(0, saved);
+        const saved = Math.round((game.salary * 3.0 - 3800 * game.region.cost) * comboMult);
+        addCash(game, Math.max(0, saved));
         game.salary = Math.round(game.salary * 1.12);
         game.peakSalary = Math.max(game.peakSalary, game.salary);
       }
-      if (game.mods.roundCash) game.netWorth += Math.round(game.mods.roundCash * comboMult);
-      if (game.mods.invest && game.netWorth > 0) game.netWorth += Math.round(game.netWorth * game.mods.invest);
+
+      // Macro Cycle & Relic Asset Compounding
+      const reMult = (game.macro ? game.macro.reMult : 1.0) + (game.mods.reGrowth || 0);
+      if (game.realEstate > 0) {
+        game.realEstate = Math.round(game.realEstate * reMult);
+      }
+      if (game.stocks > 0 && game.mods.invest) {
+        const stMult = game.macro ? game.macro.stockMult : 1.0;
+        game.stocks = Math.round(game.stocks * (1 + game.mods.invest * stMult));
+      }
+      if (game.debt > 0) {
+        const rate = (game.macro && game.macro.id === 'high_rate') ? 0.14 : 0.06;
+        game.debt = Math.round(game.debt * (1 + rate));
+      }
+      if (game.macro && game.macro.id === 'k_boom') {
+        game.mental = clamp(game.mental + 3);
+      }
+      // Natural aging health pressure from 40s+
+      if (game.round >= 8) {
+        game.health = clamp(game.health - 3);
+      }
+
+      if (game.mods.roundCash) addCash(game, Math.round(game.mods.roundCash * comboMult));
       if (game.mods.healthRegen) game.health = clamp(game.health + game.mods.healthRegen);
       if (game.mods.mentalRegen) game.mental = clamp(game.mental + game.mods.mentalRegen);
+      syncNetWorth(game);
 
       const diff = game.netWorth - prevWorth;
       game.history.push(game.netWorth);
@@ -2012,35 +2759,43 @@
       game.rescuedOnce = true;
       if (game.health <= 0) game.health = 45;
       if (game.mental <= 0) game.mental = 45;
-      if (game.netWorth <= -35000) game.netWorth = 2000;
+      if (game.netWorth <= -35000) { game.debt = 0; addCash(game, 2000); }
       document.getElementById('modalRescue').classList.add('hidden');
       showToast('⏪ 타임머신 부활 성공! 위기를 극복했습니다!');
       if (game.round >= 12) finishLife('기적의 부활 후 인생 완주!');
       else { game.round += 1; loadRound(); }
     }
 
-    /* Quick Dopamine Actions */
+    /* Quick Dopamine Actions (Age-scaled!) */
     document.getElementById('btnQuickLotto').addEventListener('click', () => {
-      if (!game || game.usedLotto || game.netWorth < 50) return;
+      const isMinor = game && game.round <= 2;
+      const cost = isMinor ? 10 : 50;
+      if (!game || game.usedLotto || game.cash < cost) return;
       game.usedLotto = true;
-      game.netWorth -= 50;
+      addCash(game, -cost);
       const luck = (game.dna.luck || 0) + (game.mods.luck || 0);
       const r = Math.random() - luck * 0.35;
-      let msg = '🎱 로또 낙첨 (-50만 원)';
-      if (r < 0.025) {
-        game.netWorth += 200000; game.wonLotto1st = true;
-        game.milestones.push(`${game.age}세 로또 1등 +20억!`);
-        SFX.jackpot(); Confetti.burst(130); shakeScreen();
-        spawnDelta('+20억 원!!', true);
-        msg = '🎉 로또 1등 당첨!! +20억 원 잭팟!!';
-      } else if (r < 0.10) {
-        game.netWorth += 5000; SFX.good(); spawnDelta('+5,000만', true);
-        msg = '🔥 로또 2등 당첨! +5,000만 원!';
-      } else if (r < 0.30) {
-        game.netWorth += 300; SFX.good();
-        msg = '✨ 로또 3등 당첨! +300만 원';
+      let msg = isMinor ? '🍬 문방구 뽑기 꽝 (-10만)' : '🎱 로또 낙첨 (-50만 원)';
+      if (isMinor) {
+        if (r < 0.25) { addCash(game, 300); SFX.good(); spawnDelta('+300만', true); msg = '🎉 레어 피규어 뽑기 대박! (+300만 원)'; }
+        else if (r < 0.6) { g.mental = clamp(g.mental + 6); SFX.good(); msg = '✨ 귀여운 열쇠고리 획득! (멘탈 +6)'; }
+        else SFX.bad();
       } else {
-        SFX.bad();
+        if (r < 0.025) {
+          addCash(game, 200000); game.wonLotto1st = true;
+          game.milestones.push(`${game.age}세 로또 1등 +20억!`);
+          SFX.jackpot(); Confetti.burst(130); shakeScreen();
+          spawnDelta('+20억 원!!', true);
+          msg = '🎉 로또 1등 당첨!! +20억 원 잭팟!!';
+        } else if (r < 0.10) {
+          addCash(game, 5000); SFX.good(); spawnDelta('+5,000만', true);
+          msg = '🔥 로또 2등 당첨! +5,000만 원!';
+        } else if (r < 0.30) {
+          addCash(game, 300); SFX.good();
+          msg = '✨ 로또 3등 당첨! +300만 원';
+        } else {
+          SFX.bad();
+        }
       }
       showToast(msg);
       game.history[game.history.length - 1] = game.netWorth;
@@ -2048,24 +2803,38 @@
     });
 
     document.getElementById('btnQuickCoin').addEventListener('click', () => {
-      if (!game || game.usedCoin || game.netWorth < 200) return;
+      const isMinor = game && game.round <= 2;
+      const minCash = isMinor ? 50 : 200;
+      if (!game || game.usedCoin || game.cash < minCash) return;
       game.usedCoin = true;
-      const bet = Math.max(200, Math.round(game.netWorth * 0.25));
-      const luck = (game.dna.luck || 0) + (game.mods.luck || 0);
+      const bet = isMinor ? Math.min(200, Math.max(50, Math.round(game.cash * 0.25))) : Math.max(200, Math.round(game.cash * 0.25));
+      const macroBoost = (game.macro && game.macro.id === 'coin_mania') ? 0.08 : 0;
+      const luck = (game.dna.luck || 0) + (game.mods.luck || 0) + macroBoost;
       const roll = Math.random() + luck * 0.3;
       let mult = 0, label = '';
-      if (roll < 0.26) { mult = 0; label = '💀 0x 강제 청산!'; game.ruinedByCoin = true; game.mental = clamp(game.mental - 10); }
-      else if (roll < 0.50) { mult = 0.5; label = '📉 0.5x 반토막 손절'; }
-      else if (roll < 0.80) { mult = 2.0; label = '📈 2x 달달한 익절!'; }
-      else if (roll < 0.94) { mult = 4.5; label = '🚀 4.5x 불장 급등!'; }
-      else { mult = 10.0; label = '🌈 10x 화성 갈끄니까!!'; game.wonCoin10x = true; game.milestones.push(`${game.age}세 코인 10배 잭팟`); }
+      if (isMinor) {
+        if (roll < 0.25) { mult = 0; label = '💀 선생님한테 압수! (0x)'; }
+        else if (roll < 0.65) { mult = 2.0; label = '🏫 매점 매점빵 완판! (2x)'; }
+        else { mult = 4.0; label = '🔥 학교 매점 독점 성공! (4x)'; }
+        const diff = Math.round(bet * mult) - bet;
+        addCash(game, diff);
+        if (mult > 1) SFX.good(); else SFX.bad();
+        spawnDelta(`${diff >= 0 ? '+' : ''}${formatKRW(diff)}`, diff >= 0);
+        showToast(`${label} (${diff >= 0 ? '+' : ''}${formatKRW(diff)})`);
+      } else {
+        if (roll < 0.26) { mult = 0; label = '💀 0x 강제 청산!'; game.ruinedByCoin = true; game.mental = clamp(game.mental - 10); }
+        else if (roll < 0.50) { mult = 0.5; label = '📉 0.5x 반토막 손절'; }
+        else if (roll < 0.80) { mult = 2.0; label = '📈 2x 달달한 익절!'; }
+        else if (roll < 0.94) { mult = 4.5; label = '🚀 4.5x 불장 급등!'; }
+        else { mult = 10.0; label = '🌈 10x 화성 갈끄니까!!'; game.wonCoin10x = true; game.milestones.push(`${game.age}세 코인 10배 잭팟`); }
 
-      const diff = Math.round(bet * mult) - bet;
-      game.netWorth += diff;
-      if (mult >= 4.5) { SFX.jackpot(); Confetti.burst(110); shakeScreen(); }
-      else if (mult > 1) SFX.good(); else { SFX.bad(); shakeScreen(); }
-      spawnDelta(`${diff >= 0 ? '+' : ''}${formatKRW(diff)}`, diff >= 0);
-      showToast(`${label} (${diff >= 0 ? '+' : ''}${formatKRW(diff)})`);
+        const diff = Math.round(bet * mult) - bet;
+        addStock(game, diff);
+        if (mult >= 4.5) { SFX.jackpot(); Confetti.burst(110); shakeScreen(); }
+        else if (mult > 1) SFX.good(); else { SFX.bad(); shakeScreen(); }
+        spawnDelta(`${diff >= 0 ? '+' : ''}${formatKRW(diff)}`, diff >= 0);
+        showToast(`${label} (${diff >= 0 ? '+' : ''}${formatKRW(diff)})`);
+      }
       game.history[game.history.length - 1] = game.netWorth;
       renderGame();
     });
@@ -2076,12 +2845,21 @@
       if (!luckReady) return;
       game.usedLuckRound = game.round;
 
+      const scale = game.round <= 2 ? 0.08 : game.round <= 5 ? 0.35 : 1.0;
+      const amt1 = Math.round(15000 * scale);
+      const amt2 = Math.round(8000 * scale);
+      const amtBad = Math.round(4000 * scale);
+
       const cards = [
-        { msg: '🦄 지인 스타트업 엔젤투자 대박! (+1.5억)', fn: () => { game.netWorth += 15000; return true; } },
+        { msg: `🦄 뜻밖의 투자 대박! (+${formatKRW(amt1)})`, fn: () => { addStock(game, amt1); return true; } },
         { msg: '🏥 VIP 건강검진 무료 당첨! (건강 +15)', fn: () => { game.health = clamp(game.health + 15); return true; } },
-        { msg: '💼 헤드헌터 스카우트 연봉 인상! (+2,000만)', fn: () => { game.salary += 2000; game.peakSalary = Math.max(game.peakSalary, game.salary); return true; } },
-        { msg: '🎁 연말정산·상속 보너스 (+8,000만)', fn: () => { game.netWorth += 8000; return true; } },
-        { msg: '🐍 보이스피싱에 당했습니다... (-4,000만, 멘탈 -8)', fn: () => { game.netWorth -= 4000; game.mental = clamp(game.mental - 8); return false; } }
+        { msg: game.round >= 4 ? '💼 헤드헌터 스카우트 연봉 인상! (+2,000만)' : '📚 장학금·경시대회 포상! (역량 +8)', fn: () => {
+          if (game.round >= 4) { game.salary += 2000; game.peakSalary = Math.max(game.peakSalary, game.salary); }
+          else { game.power = clamp(game.power + 8); }
+          return true;
+        }},
+        { msg: `🎁 보너스·세뱃돈 대방출 (+${formatKRW(amt2)})`, fn: () => { addCash(game, amt2); return true; } },
+        { msg: `🐍 스미싱·사기 피해... (-${formatKRW(amtBad)}, 멘탈 -8)`, fn: () => { addCash(game, -amtBad); game.mental = clamp(game.mental - 8); return false; } }
       ];
       const pick = cards[Math.floor(Math.random() * cards.length)];
       const ok = pick.fn();
@@ -2099,18 +2877,26 @@
       const low = game.spoon.id === 'dirt' || game.spoon.id === 'bronze';
       if (cause.includes('건강')) return TITLES.find(t => t.id === 'overwork');
       if (cause.includes('번아웃')) return TITLES.find(t => t.id === 'burnout');
+      if (cause.includes('파산')) return TITLES.find(t => t.id === 'bankrupt');
+      if (nw >= 1000000) return TITLES.find(t => t.id === 'legend_100');
       if (game.mode === 'imf' && nw >= 200000) return TITLES.find(t => t.id === 'imf_king');
+      if (game.mode === 'chaos' && nw >= 400000) return TITLES.find(t => t.id === 'chaos_god');
       if (low && nw >= 300000) return TITLES.find(t => t.id === 'dirt_god');
       if (nw >= 500000) return TITLES.find(t => t.id === 'chaebol');
       if (game.wonLotto1st) return TITLES.find(t => t.id === 'lotto');
       if (game.wonCoin10x) return TITLES.find(t => t.id === 'coin_mars');
       if (game.jobTier === 'ceo' && nw >= 200000) return TITLES.find(t => t.id === 'unicorn');
+      if (game.realEstate >= 250000) return TITLES.find(t => t.id === 'landlord');
       if (nw >= 150000) return TITLES.find(t => t.id === 'gangnam');
       if (game.edu === 'SKY' && game.peakSalary >= 14000) return TITLES.find(t => t.id === 'sky_elite');
+      if ((game.maxCombo || 0) >= 5) return TITLES.find(t => t.id === 'combo_master');
       if (game.isFire && nw >= 100000) return TITLES.find(t => t.id === 'fire');
       if (game.jobTier === 'civil') return TITLES.find(t => t.id === 'civil');
       if (game.mental >= 95) return TITLES.find(t => t.id === 'happy_king');
+      if (game.health >= 95) return TITLES.find(t => t.id === 'healthy_king');
       if (game.ruinedByCoin && nw < 0) return TITLES.find(t => t.id === 'han_river');
+      if (game.rescuedOnce) return TITLES.find(t => t.id === 'debt_survivor');
+      if (game.married && nw >= 80000) return TITLES.find(t => t.id === 'daechi_parent');
       if (nw >= 50000) return TITLES.find(t => t.id === 'middle');
       return TITLES.find(t => t.id === 'citizen');
     }
@@ -2125,8 +2911,22 @@
       // Diamond Rewards
       const baseD = game.round * 14 + Math.max(0, Math.floor(game.netWorth / 1500)) * 3;
       const underdog = (game.spoon.id === 'dirt' && game.netWorth >= 50000) ? 180 : 0;
-      const imfMult = game.mode === 'imf' ? 1.8 : 1.0;
-      const earned = Math.max(60, Math.round((baseD + underdog + (game.bonusDiamonds || 0)) * imfMult));
+      const modeMult = game.mode === 'chaos' ? 2.0 : game.mode === 'imf' ? 1.8 : 1.0;
+
+      // Daily Missions Check
+      const todayKey = getTodaySeedStr();
+      if (!meta.dailyMissionsClaimed[todayKey]) meta.dailyMissionsClaimed[todayKey] = [];
+      let missionBonus = 0;
+      const newlyClaimed = [];
+      DAILY_MISSIONS.forEach(m => {
+        if (!meta.dailyMissionsClaimed[todayKey].includes(m.id) && m.check(game)) {
+          meta.dailyMissionsClaimed[todayKey].push(m.id);
+          missionBonus += m.reward;
+          newlyClaimed.push(m.label);
+        }
+      });
+
+      const earned = Math.max(60, Math.round((baseD + underdog + (game.bonusDiamonds || 0)) * modeMult)) + missionBonus;
 
       const isNewTitle = !meta.titles.includes(titleObj.id);
       if (isNewTitle) meta.titles.push(titleObj.id);
@@ -2134,12 +2934,27 @@
       if (game.netWorth > meta.bestWorth) meta.bestWorth = game.netWorth;
       if (topPct < meta.bestRank) meta.bestRank = topPct;
       if (game.mode === 'daily') {
-        const k = getTodaySeedStr();
-        if (meta.dailyBest[k] === undefined || game.netWorth > meta.dailyBest[k]) {
-          meta.dailyBest[k] = game.netWorth;
+        if (meta.dailyBest[todayKey] === undefined || game.netWorth > meta.dailyBest[todayKey]) {
+          meta.dailyBest[todayKey] = game.netWorth;
         }
       }
+
+      // Save Run History
+      meta.myRuns.unshift({
+        name: game.name,
+        spoonIcon: game.spoon.icon,
+        spoonName: game.spoon.name,
+        netWorth: game.netWorth,
+        tier: titleObj.tier,
+        titleShort: titleObj.title.slice(0, 14),
+        mode: game.mode,
+        at: Date.now()
+      });
+      meta.myRuns = meta.myRuns.slice(0, 15);
       saveMeta();
+
+      // Submit to Live Global Leaderboard
+      submitScoreToBoard(game, titleObj);
 
       lastEndingMeta = { titleObj, topPct, earned, cause, isNewTitle };
       trackEvent('finish_life', { mode: game.mode, spoon: game.spoon.id, round: game.round, tier: titleObj.tier });
@@ -2150,6 +2965,33 @@
 
       document.getElementById('endNewTitleBadge').classList.toggle('hidden', !isNewTitle);
       document.getElementById('endDiamondVal').textContent = earned.toLocaleString();
+
+      const mbEl = document.getElementById('endMissionBonusText');
+      if (missionBonus > 0) {
+        mbEl.classList.remove('hidden');
+        mbEl.textContent = `🎯 갓생 미션 달성 보너스 +${missionBonus} 💎 포함!`;
+      } else {
+        mbEl.classList.add('hidden');
+      }
+
+      // Live Rank Summary on Ending Screen
+      const board = getMergedLeaderboard();
+      let myRank = board.findIndex(r => r.isMe && r.score === game.netWorth) + 1;
+      if (myRank <= 0) {
+        myRank = board.filter(r => r.score > game.netWorth).length + 1;
+      }
+      document.getElementById('endRankHeadline').textContent =
+        myRank <= 30 ? `전체 ${myRank}위 달성! (상위 ${topPct.toFixed(topPct < 1 ? 2 : 1)}%)` : `30위권 밖 · 대한민국 상위 ${topPct.toFixed(1)}%`;
+      const above = board[Math.max(0, myRank - 2)];
+      document.getElementById('endRankSub').textContent = myRank === 1
+        ? '👑 축하합니다! 현재 대한민국 랭킹 1위입니다!'
+        : `바로 앞 ${myRank - 1}위(${above?.nickname || '랭커'})까지 ${formatKRW(Math.max(100, (above?.score || 50000) - game.netWorth))} 차이!`;
+
+      // Ending Chronicle Summary
+      const endCh = document.getElementById('endChronicleList');
+      if (endCh) {
+        endCh.innerHTML = game.milestones.map(m => `<div class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">• ${m}</div>`).join('');
+      }
 
       const btn2x = document.getElementById('btnDoubleDiamondAd');
       btn2x.disabled = false;
@@ -2522,6 +3364,86 @@
       }
     };
 
+    window.renderRanking = function(tab) {
+      const btnAll = document.getElementById('rankTabAll');
+      const btnDaily = document.getElementById('rankTabDaily');
+      const btnMine = document.getElementById('rankTabMine');
+      const activeCls = 'py-1.5 rounded-lg text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+      const idleCls = 'py-1.5 rounded-lg text-xs font-extrabold text-[var(--muted-foreground)] cursor-pointer';
+      btnAll.className = tab === 'all' ? activeCls : idleCls;
+      btnDaily.className = tab === 'daily' ? activeCls : idleCls;
+      btnMine.className = tab === 'mine' ? activeCls : idleCls;
+
+      document.getElementById('rankMyBestVal').textContent = meta.bestWorth > 0
+        ? `${formatKRW(meta.bestWorth)} (상위 ${meta.bestRank.toFixed(1)}%)`
+        : '아직 완주 기록 없음';
+
+      const listEl = document.getElementById('rankList');
+      if (tab === 'mine') {
+        const runs = meta.myRuns || [];
+        if (!runs.length) {
+          listEl.innerHTML = `<div class="py-8 text-center text-xs text-[var(--muted-foreground)]">아직 플레이한 생애가 없습니다. 첫 생을 시작해 보세요!</div>`;
+          return;
+        }
+        listEl.innerHTML = runs.map((r, i) => `
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-black text-[var(--foreground)] truncate">${r.spoonIcon} ${r.name} · ${r.tier}등급 (${r.titleShort})</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">${r.spoonName} · ${r.mode === 'imf' ? '1997 IMF' : r.mode === 'daily' ? '오늘 시드' : r.mode === 'chaos' ? '2026 AI' : '기본'}</div>
+            </div>
+            <span class="font-black text-[var(--success)] tabular-nums shrink-0">${formatKRW(r.netWorth)}</span>
+          </div>
+        `).join('');
+        return;
+      }
+
+      if (tab === 'daily') {
+        const todayKey = getTodaySeedStr();
+        const myDaily = meta.dailyBest[todayKey];
+        const dailyBoard = getMergedLeaderboard()
+          .filter((_, idx) => idx % 2 === 0 || (myDaily !== undefined))
+          .slice(0, 15);
+        listEl.innerHTML = (myDaily !== undefined ? `
+          <div class="p-2.5 rounded-xl bg-[var(--primary)]/15 border border-[var(--primary)] flex items-center justify-between gap-2 text-xs mb-1">
+            <span class="font-black text-[var(--primary)]">⭐ 오늘의 내 최고 기록 (${todayKey})</span>
+            <span class="font-black tabular-nums">${formatKRW(myDaily)}</span>
+          </div>` : `<div class="p-2.5 rounded-xl bg-[var(--background)] border border-dashed border-[var(--border)] text-xs text-center text-[var(--muted-foreground)] mb-1">오늘 시드 미도전 — 같은 수저로 대결해 보세요!</div>`) +
+          dailyBoard.map((r, i) => `
+            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-5 text-center font-black">${i + 1}</span>
+                <span>${r.emoji || '👤'}</span>
+                <span class="font-extrabold truncate">${r.nickname}</span>
+              </div>
+              <span class="font-black text-[var(--success)] tabular-nums shrink-0">${formatKRW(r.score)}</span>
+            </div>
+          `).join('');
+        return;
+      }
+
+      const board = getMergedLeaderboard();
+      listEl.innerHTML = board.map((r, i) => {
+        const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}`;
+        return `
+          <div class="p-2.5 rounded-xl ${r.isMe ? 'bg-[var(--primary)]/15 border border-[var(--primary)]' : 'bg-[var(--background)] border border-[var(--border)]'} flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-6 text-center font-black">${medal}</span>
+              <span>${r.emoji || '👤'}</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1">
+                  <span class="font-extrabold truncate">${r.nickname}</span>
+                  ${r.isLive ? '<span class="px-1 py-0.5 rounded text-[9px] font-black bg-[var(--success)]/15 text-[var(--success)]">LIVE</span>' : ''}
+                  ${r.isMe ? '<span class="px-1 py-0.5 rounded text-[9px] font-black bg-[var(--primary)] text-[var(--primary-foreground)]">ME</span>' : ''}
+                </div>
+                <div class="text-[11px] text-[var(--muted-foreground)] truncate">${r.title || ''}</div>
+              </div>
+            </div>
+            <span class="font-black text-[var(--success)] tabular-nums shrink-0">${formatKRW(r.score)}</span>
+          </div>
+        `;
+      }).join('');
+    };
+
     /* =====================================================================
      * 12. MODALS, VIRAL SHARE ACTIONS & INITIALIZATION
      * ===================================================================== */
@@ -2530,6 +3452,7 @@
       document.getElementById(id).classList.remove('hidden');
       if (id === 'modalGacha') renderGachaOwned();
       if (id === 'modalDex') renderDex('titles');
+      if (id === 'modalRanking') { renderRanking('all'); fetchLeaderboard(); }
       if (id === 'modalShop') syncGlobalUI();
     };
     window.closeModal = function(id) {
@@ -2559,7 +3482,7 @@
       document.getElementById('screenStart').classList.remove('hidden');
       resetBirthSlotUI();
     };
-    // btnOpenShop hidden for clean free-to-play experience
+    document.getElementById('btnOpenRanking').onclick = () => openModal('modalRanking');
     document.getElementById('btnOpenGacha').onclick = () => openModal('modalGacha');
     document.getElementById('btnOpenDex').onclick = () => openModal('modalDex');
     document.getElementById('btnSound').onclick = () => {
@@ -2712,6 +3635,7 @@
     (function boot() {
       loadMeta();
       syncGlobalUI();
+      fetchLeaderboard();
       try {
         const params = new URLSearchParams(window.location.search);
         const seed = params.get('seed');
